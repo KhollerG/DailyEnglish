@@ -354,6 +354,46 @@ a.link{color:var(--c-gram);font-weight:600}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
 .pop{animation:pop .45s ease}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.itabs{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 4px}.itabs::-webkit-scrollbar{display:none}
+.itab{flex:none;font:600 13px var(--body);padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.itab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.itimer{border-radius:14px;padding:10px 12px;background:var(--accent-soft);display:flex;flex-direction:column;gap:6px}
+.itimer .eyebrow{display:block}.big2{font:800 26px var(--display);color:var(--accent)}
+.ichart{width:100%;height:auto;display:block;margin-top:4px}
+.ileg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;align-items:center}.ileg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.iproc{margin:4px 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.iproc li{padding:6px 10px;border-radius:10px;background:var(--surface2)}
+.ibands{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.iband{border-radius:12px;padding:8px 4px;background:var(--surface2);display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}
+.iband b{font:800 20px var(--display)}.iband .note{font-size:10.5px;line-height:1.2}
+.iband.ok{background:var(--good-soft)}.iband.ok b{color:var(--good)}.iband.low{background:var(--bad-soft)}.iband.low b{color:var(--bad)}
+.iband.tot{border:2px solid var(--accent)}
+.iform{display:flex;flex-direction:column;gap:10px}
+.igrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+td.bad{color:var(--bad);font-weight:700}
+.iq{margin:0;font-size:14.5px;line-height:1.5;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 10px 10px 0}
+.ititle{font-size:14px}
+.iwtxt{min-height:220px;font:400 16px/1.55 var(--body)}
+.icheck,.icrit,.ierr,.ihist,.iqs,.ifr{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.icheck li{display:flex;gap:8px;font-size:14px;align-items:flex-start}
+.icheck li>span{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--body);color:#fff}
+.icheck li.ok>span{background:var(--good)}.icheck li.no>span{background:var(--bad)}
+.icrit li{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}.icrit li b.num{color:var(--accent)}
+.ierr li{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}.ierr .note{flex-basis:100%}
+.icrits{font-size:14px}.icrits summary{cursor:pointer;font-weight:600;color:var(--accent)}.icrits ul{padding-left:18px;margin:8px 0 0;display:flex;flex-direction:column;gap:4px}
+.ih{margin:6px 0 0;font:700 14px var(--display)}
+.ihist li{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ilink{background:none;border:0;padding:4px 0;font:500 14px var(--body);color:var(--accent);text-align:left;cursor:pointer}
+.iessay{font-size:14.5px;line-height:1.55;padding:10px 12px;border-radius:12px;background:var(--surface2)}
+.ipart{display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.iqs{counter-reset:q}.iqs li{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14.5px;padding:6px 10px;border-radius:10px;background:var(--surface2)}
+.icue{border-radius:12px;padding:12px;border:2px dashed var(--accent);display:flex;flex-direction:column;gap:4px;font-size:14.5px}.icue ul{margin:0;padding-left:20px}
+.ifr li{display:flex;flex-direction:column;gap:2px;font-size:14px;padding:8px 10px;border-radius:10px;background:var(--surface2)}.ifr li span{color:var(--muted)}
+.ilinks{display:flex;flex-wrap:wrap;gap:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--surface2)}
+.seg button{font:600 13px var(--body);padding:8px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media (max-width:380px){.ibands{grid-template-columns:repeat(3,1fr)}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -413,9 +453,11 @@ const DIAS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"
 const DC=["L","M","M","J","V","S","D"];
 const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const FASES=[
- {n:1,nombre:"Base y hábito",desde:1,hasta:8,meta:"Rutina estable; hablas 5 minutos de tu trabajo sin detenerte."},
- {n:2,nombre:"Examen y trabajo",desde:9,hasta:17,meta:"Conoces las 4 partes del examen, tienes puntaje base y examen reservado."},
- {n:3,nombre:"Simulacros",desde:18,hasta:26,meta:"Apruebas exámenes de práctica con margen y respondes entrevistas con fluidez."}];
+ {n:1,nombre:"Base y hábito",desde:1,hasta:6,meta:"Rutina estable; hablas 5 minutos de tu trabajo sin detenerte."},
+ {n:2,nombre:"IELTS: diagnóstico y base",desde:7,hasta:10,meta:"Conoces el formato del IELTS, tienes tus bandas de diagnóstico y un profesor."},
+ {n:3,nombre:"IELTS: técnica por habilidad",desde:11,hasta:18,meta:"Un ensayo corregido por semana; simulacro de fin de febrero en 6.0 o más."},
+ {n:4,nombre:"IELTS: simulacros",desde:19,hasta:22,meta:"Simulacros completos en 6.5 y examen reservado."},
+ {n:5,nombre:"Examen y cierre",desde:23,hasta:26,meta:"IELTS Academic 6.5 (6.0 en cada habilidad) y resultados enviados a las universidades."}];
 const SEMANAS=[
  ["Present simple vs present continuous","Preséntate: quién eres y tu rol en RF","Puestos y responsabilidades"],
  ["Past simple vs present perfect","Tu carrera: de practicante (2022) a ingeniero","Verbos de carrera: join, promote, lead"],
@@ -423,39 +465,39 @@ const SEMANAS=[
  ["Future: will, going to, present continuous","Los planes de tu proyecto actual","Planificación y plazos"],
  ["Comparatives & superlatives","Comparar 4G y 5G","Comparar tecnologías"],
  ["Modals: must, should, have to","Normas de seguridad en un site","Seguridad y normas"],
- ["Conditionals 0 y 1","Si cae un KPI, ¿qué haces?","Troubleshooting"],
- ["Repaso de la fase 1","Presentación libre de 3 minutos","Repaso de vocabulario"],
- ["Conditionals 2 y 3","Decisiones de diseño de red","Hipótesis y alternativas"],
- ["Passive voice","Cómo se despliega un site nuevo","Lenguaje de procesos"],
- ["Reported speech","Contar lo que se dijo en una reunión","Reuniones"],
- ["Relative clauses","Explicar accesibilidad, retenibilidad y throughput","KPIs de red"],
- ["Gerunds & infinitives","Explicar un drive test","Mediciones y análisis"],
- ["Linking words: although, whereas, however","Un caso de optimización real","Causa y efecto"],
- ["Phrasal verbs de trabajo","Tus automatizaciones en Python","Phrasal verbs: set up, roll out, carry out"],
- ["Collocations: make, do, take","Soluciones indoor vs outdoor","Collocations técnicas"],
- ["Word formation (Use of English)","Presentar un reporte a tu jefatura","Familias de palabras"],
- ["Inversion & emphasis","Entrevista: Tell me about yourself","Lenguaje de entrevista"],
- ["Modals of deduction","Entrevista: un proyecto del que estás orgulloso","Especulación"],
- ["Wish / if only","Entrevista: un problema de red difícil","Arrepentimiento y deseos"],
- ["Causative: have / get something done","Entrevista: plazos y prioridades","Delegar y priorizar"],
- ["Hedging: cautious language","Debate: ¿cambiará el 5G la vida en Perú?","Opinión y argumentos"],
- ["Repaso de tus errores frecuentes","Entrevista: Why do you want this position?","Repaso"],
- ["Repaso de Use of English","Simulacro completo de Speaking","Repaso"],
- ["Repaso de writing: essay, report, proposal","Simulacro final de entrevista","Repaso"],
- ["Descanso activo, sin temas nuevos","Speaking ligero para ganar confianza","Semana del examen"]];
+ ["Conditionals 0 y 1","IELTS Part 1: tu trabajo y tu ciudad","Troubleshooting"],
+ ["Repaso de la fase 1","IELTS Part 2: un proyecto del que estás orgulloso","Repaso de vocabulario"],
+ ["Conditionals 2 y 3","IELTS Part 2: una tecnología que usas mucho","Hipótesis y alternativas"],
+ ["Passive voice","IELTS Part 3: la tecnología y el trabajo","Lenguaje de procesos"],
+ ["Reported speech","IELTS Part 2: una habilidad que aprendiste","Reuniones"],
+ ["Relative clauses","IELTS Part 2: una persona que influyó en tu carrera","KPIs de red"],
+ ["Gerunds & infinitives","IELTS Part 3: educación y estudiar en el extranjero","Mediciones y análisis"],
+ ["Linking words: although, whereas, however","IELTS Part 2: un problema difícil que resolviste","Causa y efecto"],
+ ["Phrasal verbs de trabajo","IELTS Part 2: una ciudad que te gustó","Phrasal verbs: set up, roll out, carry out"],
+ ["Collocations: make, do, take","IELTS Part 3: ciudades y transporte","Collocations técnicas"],
+ ["Word formation (Use of English)","IELTS Part 2: una decisión importante","Familias de palabras"],
+ ["Inversion & emphasis","IELTS Part 2: una meta para los próximos años","Lenguaje de entrevista"],
+ ["Modals of deduction","Simulacro de Speaking: Part 1, 2 y 3","Especulación"],
+ ["Wish / if only","IELTS Part 3: medio ambiente y energía","Arrepentimiento y deseos"],
+ ["Causative: have / get something done","Simulacro de Speaking con tu profesor","Delegar y priorizar"],
+ ["Hedging: cautious language","IELTS Part 3: medios y redes sociales","Opinión y argumentos"],
+ ["Repaso de tus errores frecuentes","Speaking suave: Part 1 para soltarte","Repaso"],
+ ["Repaso de Use of English","Por qué quieres estudiar en Australia","Repaso"],
+ ["Repaso de writing: essay, report, proposal","Tu plan de maestría en 2 minutos","Repaso"],
+ ["Descanso activo, sin temas nuevos","Conversación libre: tu futuro en Australia","Semana del examen"]];
 const HITOS=[
  {id:"h1",s:1,t:"Hacer el EF SET de 50 minutos y anotar el puntaje"},
- {id:"h2",s:1,t:"Decidir: B2 First o C1 Advanced"},
- {id:"h3",s:2,t:"Pedir calendario y precio del examen a un centro Cambridge en Lima"},
- {id:"h4",s:2,t:"Elegir profesor"},
- {id:"h5",s:4,t:"Cumplir la rutina al menos 20 días en el mes"},
- {id:"h6",s:8,t:"Primer examen de práctica completo (puntaje base)"},
- {id:"h7",s:12,t:"Inscribirte al examen oficial"},
- {id:"h8",s:12,t:"Segundo EF SET para medir avance"},
- {id:"h9",s:16,t:"Primer simulacro de entrevista"},
- {id:"h10",s:18,t:"Empezar un examen de práctica completo por semana"},
- {id:"h11",s:25,t:"Segundo simulacro de entrevista"},
- {id:"h12",s:26,t:"Examen oficial"}];
+ {id:"i1",s:7,t:"Simulacro IELTS de diagnóstico y anotar tus bandas"},
+ {id:"i2",s:7,t:"Contratar un profesor especializado en IELTS"},
+ {id:"i3",s:8,t:"Elegir 3 o 4 maestrías y anotar el cierre de cada una"},
+ {id:"i4",s:10,t:"Pedir a la UNI título, notas y sílabos; traducciones oficiales"},
+ {id:"i5",s:12,t:"CV en inglés y 2 cartas de recomendación"},
+ {id:"i6",s:15,t:"Postular a las maestrías (oferta condicional)"},
+ {id:"i7",s:17,t:"Simulacro de fin de febrero: decidir plan A o plan B"},
+ {id:"i8",s:19,t:"Reservar la fecha del IELTS Academic"},
+ {id:"i9",s:23,t:"Rendir el IELTS Academic"},
+ {id:"i10",s:24,t:"One Skill Retake si una habilidad salió bajo 6.0"},
+ {id:"i11",s:25,t:"Enviar los resultados a las universidades"}];
 const PRINCIPAL={
  1:[["Gramática de la semana","Haz la práctica de abajo, luego más ejercicios en Test-English, y escribe 5 frases propias sobre tu trabajo.",30],
   ["Speaking grabado","Habla 2 minutos sobre el tema de la semana. Grábate, escucha y anota 3 errores en la pestaña Errores.",25],
@@ -483,6 +525,171 @@ const DIARIAS=[
  ["anki","Anki","2 o 3 palabras de la lista de vocabulario de abajo y el repaso del día.",10],
  ["shadowing","Shadowing","Repite en voz alta un audio corto, imitando ritmo y entonación.",10],
  ["hablar","Hablar solo","Cuenta en inglés tu día o un problema de trabajo.",5]];
+// ---------- IELTS: contenido ----------
+const IELTS_META={total:6.5,min:6.0};
+const IELTS_FECHA="2027-04-10";
+const IW0=7; // semana del plan en que empieza la preparación IELTS (14 dic 2026)
+const IFASES=[
+ {desde:7,hasta:10,nombre:"Diagnóstico y base",foco:"Conoce el formato de las 4 partes, haz un simulacro de diagnóstico y contrata a tu profesor."},
+ {desde:11,hasta:18,nombre:"Técnica por habilidad",foco:"Un ensayo corregido por semana, 2 clases de Speaking y práctica de Reading y Listening con tiempo."},
+ {desde:19,hasta:22,nombre:"Simulacros",foco:"Un simulacro completo cada sábado. Reserva el examen cuando tus simulacros den 6.5."},
+ {desde:23,hasta:23,nombre:"Semana del examen",foco:"Nada nuevo: repaso ligero, duerme bien y ve con calma."},
+ {desde:24,hasta:26,nombre:"Después del examen",foco:"Si una habilidad salió bajo 6.0, prepara el One Skill Retake. Envía tus resultados a las universidades."}];
+const ifase=s=>IFASES.find(f=>s>=f.desde&&s<=f.hasta);
+
+// Task 1: gráficos (datos de práctica, ficticios)
+const T1=[
+ {tipo:"line",titulo:"Average mobile data use per user, 2018–2024",unidad:"GB per month",cats:["2018","2020","2022","2024"],series:[["Country A",[3,6,11,17]],["Country B",[5,7,9,10]],["Country C",[1,3,7,14]]],
+  q:"The line graph shows the average amount of mobile data used per user each month in three countries between 2018 and 2024."},
+ {tipo:"bar",titulo:"Share of mobile connections by network type, 2024",unidad:"% of connections",cats:["Country A","Country B","Country C","Country D"],series:[["4G",[62,48,70,35]],["5G",[30,12,22,8]],["2G/3G",[8,40,8,57]]],
+  q:"The bar chart compares the percentage of mobile connections using 2G/3G, 4G and 5G networks in four countries in 2024."},
+ {tipo:"line",titulo:"Average download speed in a city, 2019–2025",unidad:"Mbps",cats:["2019","2021","2023","2025"],series:[["Fixed broadband",[45,80,120,150]],["Mobile",[20,35,70,110]]],
+  q:"The graph shows the average download speed of fixed broadband and mobile internet in one city from 2019 to 2025."},
+ {tipo:"bar",titulo:"How people in one city travel to work, 2005 and 2025",unidad:"% of workers",cats:["Car","Bus","Metro","Bicycle","Walking"],series:[["2005",[45,30,5,4,16]],["2025",[32,24,22,10,12]]],
+  q:"The bar chart shows how workers in one city travelled to work in 2005 and 2025."},
+ {tipo:"table",titulo:"Electricity produced from different sources (TWh)",unidad:"TWh",cats:["Coal","Gas","Hydro","Solar","Wind"],series:[["2010",[40,35,25,1,2]],["2020",[30,40,28,6,8]],["2030 (forecast)",[15,35,30,20,22]]],
+  q:"The table shows the amount of electricity produced from five sources in one country in 2010 and 2020, with a forecast for 2030."},
+ {tipo:"bar",titulo:"Hours spent online per day, by age group",unidad:"hours per day",cats:["16–24","25–34","35–49","50–64","65+"],series:[["Work or study",[3.5,4.2,3.8,2.5,0.5]],["Leisure",[4.5,3.0,2.2,1.8,1.5]]],
+  q:"The chart shows the average number of hours people in different age groups spent online each day for work or study and for leisure."},
+ {tipo:"line",titulo:"Number of international students in three countries",unidad:"thousands of students",cats:["2000","2008","2016","2024"],series:[["Australia",[110,250,400,560]],["Canada",[80,150,320,600]],["Germany",[150,190,250,330]]],
+  q:"The graph shows the number of international students in Australia, Canada and Germany between 2000 and 2024."},
+ {tipo:"table",titulo:"Monthly cost of a mobile plan (USD) in five cities",unidad:"USD",cats:["City A","City B","City C","City D","City E"],series:[["10 GB plan",[12,25,18,9,30]],["Unlimited plan",[30,55,40,22,65]]],
+  q:"The table compares the monthly cost of two types of mobile phone plan in five cities."},
+ {tipo:"proceso",titulo:"How a new mobile site is put into service",pasos:["Site survey and coverage study","Permits and agreements with the owner","Civil works and tower installation","Equipment and antenna installation","Integration and acceptance tests","Site goes on air and is optimised"],
+  q:"The diagram shows the stages involved in putting a new mobile phone site into service."},
+ {tipo:"bar",titulo:"Water use by sector in two countries",unidad:"% of total water use",cats:["Agriculture","Industry","Homes"],series:[["Country A",[70,20,10]],["Country B",[30,50,20]]],
+  q:"The chart compares how water is used in agriculture, industry and homes in two countries."}];
+
+const T2=[
+ ["Some people believe that working from home is better for employees, while others think it harms teamwork and productivity. Discuss both views and give your own opinion.","Trabajo"],
+ ["Many companies now use artificial intelligence to do jobs that people used to do. Do the advantages of this development outweigh the disadvantages?","Tecnología"],
+ ["Some people think that governments should spend money on improving internet access in rural areas rather than in cities. To what extent do you agree or disagree?","Tecnología"],
+ ["In many countries, young people are spending more and more time on their smartphones. What problems does this cause, and what solutions can you suggest?","Tecnología"],
+ ["Some people say that university education should be free for everyone. Others think students should pay for their own studies. Discuss both views and give your opinion.","Educación"],
+ ["More and more students choose to study abroad. What are the advantages and disadvantages of studying in another country?","Educación"],
+ ["Some people believe that practical skills learned at work are more useful than academic qualifications. To what extent do you agree or disagree?","Educación"],
+ ["Large cities around the world are growing rapidly. What problems does this cause, and how can they be solved?","Ciudades"],
+ ["Some people think that public transport should be free in all large cities. To what extent do you agree or disagree?","Ciudades"],
+ ["Climate change is one of the biggest problems facing the world. Some people think individuals can do little about it and that governments and companies must act. Discuss both views and give your opinion.","Medio ambiente"],
+ ["Some countries are investing heavily in renewable energy such as solar and wind power. Do the advantages of this outweigh the disadvantages?","Medio ambiente"],
+ ["In some countries, people are changing jobs more often than in the past. Why is this happening? Is it a positive or negative development?","Trabajo"],
+ ["Some people believe that a high salary is the most important thing in a job. Others think job satisfaction matters more. Discuss both views and give your opinion.","Trabajo"],
+ ["Many people now get their news from social media instead of newspapers or television. Is this a positive or negative development?","Medios"],
+ ["Some people think that personal data collected by technology companies should be strictly controlled by governments. To what extent do you agree or disagree?","Tecnología"],
+ ["Children today spend less time playing outdoors than in the past. What are the reasons for this, and what can be done about it?","Sociedad"],
+ ["Some people say that the best way to improve public health is to increase the number of sports facilities. Others think other measures are needed. Discuss both views and give your opinion.","Salud"],
+ ["In many countries, the number of older people is increasing. What problems does this cause for society, and what can be done to solve them?","Sociedad"],
+ ["Some people believe that space exploration is a waste of money and that the money should be spent on problems on Earth. To what extent do you agree or disagree?","Ciencia"],
+ ["Tourism brings many benefits to a country, but it can also cause problems. Do the advantages outweigh the disadvantages?","Turismo"],
+ ["Some people think that engineers and scientists should be paid more than other professionals because their work is more important for society. To what extent do you agree or disagree?","Trabajo"],
+ ["Many people prefer to buy products online rather than in shops. What are the reasons for this, and is it a positive or negative trend?","Sociedad"],
+ ["Some people believe that learning a foreign language should be compulsory at all schools from an early age. To what extent do you agree or disagree?","Educación"],
+ ["Governments should invest more in high-speed rail than in new roads and airports. To what extent do you agree or disagree?","Ciudades"]];
+
+const FRASES={
+ t1:[["Introducción (parafrasea la pregunta)","The line graph illustrates how … changed between … and …"],["Resumen general (obligatorio para 6+)","Overall, … rose significantly, while … remained relatively stable."],["Tendencias","increased steadily / rose sharply / fell slightly / fluctuated / peaked at / levelled off"],["Comparar","… was twice as high as … · … accounted for the largest share · in contrast, …"],["Datos con precisión","from 3 to 17 GB, an increase of almost sixfold · just under a third (30%)"]],
+ t2:[["Introducción","It is often argued that … In this essay, I will argue that …"],["Tu postura clara","I strongly believe that … / I partly agree with this view because …"],["Dar razones","The main reason for this is that … · Another important factor is …"],["Ejemplos","For instance, in Peru, … · A clear example of this is …"],["Concesión","Although it is true that …, I believe … · Admittedly, … However, …"],["Conclusión","In conclusion, while …, I am convinced that …"]]};
+
+const CONECTORES=["however","moreover","furthermore","in addition","therefore","as a result","consequently","on the other hand","in contrast","whereas","although","even though","while","for example","for instance","such as","in conclusion","to conclude","overall","firstly","secondly","finally","nevertheless","despite","due to","because of","this means that","similarly","in particular","as a consequence"];
+
+const SPK1=[
+ ["Work","What is your job?","What do you like most about your work?","Is there anything you would like to change about your job?","Do you prefer working alone or in a team? Why?"],
+ ["Hometown","Where are you from?","What do you like about living in Lima?","How has your city changed in recent years?","Would you like to live in another city in the future?"],
+ ["Mobile phones","How often do you use your mobile phone?","What do you use it for most?","Could you live without your phone for a week?","Did you have a mobile phone when you were a child?"],
+ ["Free time","What do you usually do in your free time?","Do you prefer to spend your free time alone or with others?","Did you have more free time when you were younger?","Is there a new hobby you would like to try?"],
+ ["Food","What is your favourite food?","Do you usually cook at home or eat out?","Is Peruvian food popular in other countries?","Has your diet changed in the last few years?"],
+ ["Travel","Do you like travelling?","Where did you go on your last trip?","Do you prefer travelling in your country or abroad?","What kind of places would you like to visit in the future?"],
+ ["Studies","What did you study at university?","Why did you choose that subject?","What was the most difficult part of your studies?","Would you like to study again in the future?"],
+ ["Weather","What is the weather like in your city?","Do you prefer hot or cold weather?","Does the weather affect your mood?","Has the weather in your country changed recently?"],
+ ["Reading","Do you like reading?","What kind of books or articles do you read?","Do you prefer paper books or e-books?","Did you read a lot when you were a child?"],
+ ["Music","What kind of music do you like?","When do you usually listen to music?","Have you ever learned to play an instrument?","Is music important in your culture?"],
+ ["Sleep","How many hours do you usually sleep?","Do you ever take a nap during the day?","What do you do when you can't sleep?","Do you think people sleep less today than in the past?"],
+ ["Internet","How much time do you spend online every day?","What websites or apps do you use most?","Do you think the internet has changed the way people work?","What would you do if you had no internet for a day?"]];
+
+const SPK2=[
+ {t:"Describe a project at work that you are proud of.",b:["what the project was","who you worked with","what your role was","and explain why you are proud of it"],p3:["Why do some projects fail?","What skills does a good project manager need?","Is it better to work on many small projects or one big project?"]},
+ {t:"Describe a piece of technology that you find very useful.",b:["what it is","when you started using it","how you use it","and explain why it is so useful for you"],p3:["How has technology changed the way people communicate?","Do you think people depend too much on technology?","What technology will be important in the future?"]},
+ {t:"Describe a skill you learned that has helped you at work.",b:["what the skill is","when and how you learned it","how difficult it was","and explain how it has helped you"],p3:["Which skills are most important for young people today?","Should companies pay for their employees' training?","Is it easier to learn new skills when you are young?"]},
+ {t:"Describe a place you would like to visit in the future.",b:["where it is","how you know about it","what you would do there","and explain why you want to go there"],p3:["Why do people like to travel abroad?","What problems can tourism cause?","How will travel change in the future?"]},
+ {t:"Describe a person who has influenced your career.",b:["who this person is","how you know them","what they taught you","and explain why they influenced you so much"],p3:["What makes a good boss?","Do young people need a mentor?","Who has more influence on children: parents or teachers?"]},
+ {t:"Describe a difficult problem you solved.",b:["what the problem was","when it happened","how you solved it","and explain how you felt afterwards"],p3:["Is it better to solve problems alone or with others?","What problems do cities in your country face?","How can schools teach problem-solving?"]},
+ {t:"Describe a time when you learned something new outside school.",b:["what you learned","where you learned it","who helped you","and explain why it was important"],p3:["What are the advantages of learning online?","Should adults keep studying throughout their lives?","How will education change in the future?"]},
+ {t:"Describe a city you have visited that you liked.",b:["which city it was","when you went there","what you did there","and explain why you liked it"],p3:["What makes a city a good place to live?","Why do people move from the countryside to cities?","How can cities reduce traffic?"]},
+ {t:"Describe an important decision you made.",b:["what the decision was","when you made it","how you made it","and explain why it was important"],p3:["What decisions do young people find most difficult?","Should parents make decisions for their children?","Do people make better decisions when they are older?"]},
+ {t:"Describe a goal you want to achieve in the next few years.",b:["what the goal is","why you chose it","what you are doing to achieve it","and explain how you will feel when you achieve it"],p3:["Why is it important to have goals?","Do people today have different goals from their parents?","Should schools teach students how to set goals?"]},
+ {t:"Describe a website or app that you use often.",b:["what it is","how you found it","what you use it for","and explain why you like it"],p3:["Are there any dangers in using apps too much?","How do companies make money from free apps?","Should children be allowed to use social media?"]},
+ {t:"Describe a time when you worked in a team.",b:["what the task was","who was in the team","what you did","and explain whether it was a good experience"],p3:["What makes a team successful?","What problems can happen in teams?","Are team skills more important now than in the past?"]},
+ {t:"Describe a book, video or course that taught you something useful.",b:["what it was","when you found it","what you learned from it","and explain why it was useful"],p3:["Do people read less than in the past?","Is it better to learn from books or videos?","Should governments make online courses free?"]},
+ {t:"Describe a change that would improve your city.",b:["what the change is","why it is needed","how it could be done","and explain how it would help people"],p3:["Who should pay for improvements in cities?","Is life in cities better than in the countryside?","How will cities look in fifty years?"]}];
+
+// Bandas aproximadas por número de aciertos (sobre 40)
+const BANDA_L=[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+const BANDA_R=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];
+const banda=(t,n)=>{for(const [m,b] of t)if(n>=m)return b;return n>0?2:0};
+function bandaGeneral(l,r,w,s){const a=(l+r+w+s)/4,f=Math.floor(a),d=a-f;return d<.25?f:d<.75?f+.5:f+1}
+
+const RL_TIPS={
+ l:[["Antes de cada parte","Lee las preguntas en los segundos que te dan y subraya la palabra clave y qué tipo de dato falta (número, nombre, lugar)."],["Ortografía","Una palabra mal escrita es respuesta incorrecta. Practica deletrear nombres, fechas y números."],["Distractores","El audio suele decir una respuesta y luego corregirla («Tuesday… no, sorry, Wednesday»). Espera antes de escribir."],["Si te pierdes","Pasa a la siguiente pregunta: el audio no se repite."],["Límite de palabras","Si dice NO MORE THAN TWO WORDS, tres palabras es incorrecto."]],
+ r:[["Tiempo","60 minutos para 3 textos: unos 20 minutos por texto. No te quedes en una pregunta."],["Skimming primero","Lee títulos y primeras frases de cada párrafo (2 min) para saber de qué trata cada uno."],["True / False / Not Given","False = el texto dice lo contrario. Not Given = el texto no lo menciona. Es la parte que más puntos quita."],["Matching headings","Busca la idea principal del párrafo, no palabras repetidas: los distractores repiten palabras del texto."],["Sinónimos","Las preguntas casi nunca usan las mismas palabras del texto: busca sinónimos (rise = increase)."]]};
+
+const RECURSOS_IELTS=[
+ ["Exámenes de práctica gratis (IELTS oficial)","https://ielts.org/take-a-test/preparation-resources"],
+ ["Práctica gratis de British Council","https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests"],
+ ["Preparación gratis de IDP","https://ielts.idp.com/prepare"],
+ ["Descriptores oficiales de banda (Writing y Speaking)","https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail"],
+ ["Reservar el examen en Lima (IDP)","https://ielts.idp.com/peru/test-dates/lima/es-419"]];
+
+// Vocabulario académico: 7 palabras por semana, semanas 7 a 22
+const AWL=[
+ [["analyse","analizar","Engineers analyse network data to find the cause of a problem."],["approach","enfoque","We need a different approach to improve indoor coverage."],["assess","evaluar","The team assessed the impact of the new antennas."],["benefit","beneficio","The main benefit of 5G is lower latency."],["concept","concepto","Network slicing is a key concept in 5G."],["data","datos","The data shows a clear increase in traffic."],["significant","significativo","There was a significant drop in dropped calls."]],
+ [["establish","establecer","The company established a new team in Lima."],["factor","factor","Cost is an important factor in the decision."],["indicate","indicar","The results indicate that the plan is working."],["process","proceso","The approval process takes about three months."],["require","requerir","The project requires a large investment."],["role","rol, función","Technology plays a key role in modern education."],["source","fuente","Solar energy is a clean source of power."]],
+ [["achieve","lograr","The city achieved its goal of reducing traffic."],["affect","afectar","Heavy rain can affect the signal quality."],["available","disponible","Fast internet is not available in many rural areas."],["consist (of)","consistir (en)","The test consists of four parts."],["environment","entorno, medio ambiente","Working from home can create a quiet environment."],["impact","impacto","Social media has a strong impact on young people."],["issue","problema, asunto","Privacy is a major issue for technology companies."]],
+ [["despite","a pesar de","Despite the high cost, the project was approved."],["estimate","estimar","Experts estimate that traffic will double by 2030."],["evidence","evidencia","There is little evidence that the policy works."],["feature","característica","The main feature of the graph is the sharp rise."],["income","ingreso","People with higher incomes spend more online."],["major","principal, importante","Traffic is a major problem in large cities."],["percent","por ciento","Around 40 percent of users prefer mobile data."]],
+ [["occur","ocurrir","Most failures occur during heavy rain."],["proportion","proporción","A large proportion of students study abroad."],["range","rango, variedad","The plan covers a wide range of topics."],["region","región","Coverage is poor in the mountain region."],["sector","sector","The energy sector employs thousands of people."],["similar","similar","The two countries show a similar pattern."],["trend","tendencia","The overall trend was upward."]],
+ [["alternative","alternativa","Public transport is a cheaper alternative to cars."],["challenge","desafío","The biggest challenge is the lack of funding."],["contribute","contribuir","Engineers contribute to the growth of the economy."],["decline","disminuir, descenso","Fixed-line use declined steadily."],["emphasis","énfasis","The course puts emphasis on practical skills."],["fund","financiar","The government should fund rural connectivity."],["maintain","mantener","It is expensive to maintain old equipment."]],
+ [["access","acceso","Everyone should have access to education."],["capacity","capacidad","The new site increased network capacity."],["consequence","consecuencia","One consequence of urban growth is pollution."],["demonstrate","demostrar","The test demonstrated that the system was reliable."],["efficient","eficiente","LED lights are more energy efficient."],["implement","implementar","The company implemented a new strategy."],["promote","promover","Governments should promote renewable energy."]],
+ [["adequate","adecuado","Many schools lack adequate equipment."],["aspect","aspecto","Cost is only one aspect of the problem."],["community","comunidad","The new tower improved life in the community."],["equivalent","equivalente","The figure was equivalent to half of the total."],["individual","individual, persona","Each individual can help reduce waste."],["potential","potencial","The technology has great potential."],["resource","recurso","Water is a limited resource."]],
+ [["comprehensive","integral, completo","The report gives a comprehensive overview."],["considerable","considerable","The project needed considerable time."],["evaluate","evaluar","We evaluated three different solutions."],["generate","generar","Wind farms generate clean electricity."],["infrastructure","infraestructura","The country needs better infrastructure."],["priority","prioridad","Safety is our top priority."],["sustainable","sostenible","Cities need sustainable transport."]],
+ [["accurate","preciso","The forecast was not very accurate."],["adapt","adaptarse","Workers must adapt to new technology."],["enable","permitir, hacer posible","5G enables faster mobile services."],["fluctuate","fluctuar","Prices fluctuated throughout the year."],["global","global","Climate change is a global problem."],["innovation","innovación","Innovation drives economic growth."],["reliable","confiable","Customers want a reliable connection."]],
+ [["acknowledge","reconocer","We must acknowledge the risks of AI."],["advocate","defender, promover","Some experts advocate free public transport."],["controversial","polémico","Genetic engineering is a controversial topic."],["crucial","crucial","Good planning is crucial for success."],["diverse","diverso","Australia has a diverse population."],["perspective","perspectiva","From an economic perspective, the plan makes sense."],["undermine","debilitar, socavar","Fake news can undermine trust in the media."]],
+ [["accommodate","dar cabida, alojar","The stadium can accommodate 50,000 people."],["allocate","asignar","The budget was allocated to rural areas."],["compensate","compensar","Higher salaries can compensate for long hours."],["dramatically","drásticamente","Data use increased dramatically after 2020."],["minimal","mínimo","The change had a minimal effect."],["outweigh","superar, pesar más","The benefits outweigh the costs."],["subsequently","posteriormente","Sales fell and subsequently recovered."]],
+ [["approximately","aproximadamente","Approximately 60% of users chose the cheaper plan."],["coincide","coincidir","The peak coincided with the holiday season."],["exceed","superar, exceder","Demand exceeded the network capacity."],["marginal","marginal, leve","There was a marginal increase in 2023."],["remain","permanecer","The figure remained stable at 20%."],["steady","constante, estable","There was a steady rise in users."],["substantial","sustancial","A substantial number of people work remotely."]],
+ [["inevitable","inevitable","Some job losses are inevitable."],["justify","justificar","It is hard to justify such a high cost."],["mitigate","mitigar","Trees help mitigate the effects of heat."],["notion","noción, idea","The notion that technology isolates people is common."],["prevalent","frecuente, extendido","Obesity is more prevalent in cities."],["restrict","restringir","Some countries restrict the use of phones at school."],["widespread","generalizado","Mobile banking is now widespread."]],
+ [["beneficial","beneficioso","Exercise is beneficial for mental health."],["detrimental","perjudicial","Too much screen time is detrimental to children."],["enhance","mejorar, potenciar","Training enhances employees' skills."],["foster","fomentar","Team projects foster cooperation."],["hinder","dificultar","Poor roads hinder economic growth."],["tackle","abordar, enfrentar","Governments must tackle unemployment."],["vital","vital","Clean water is vital for health."]],
+ [["albeit","aunque","The plan worked, albeit slowly."],["conversely","por el contrario","Conversely, rural areas saw a decline."],["hence","por lo tanto","Costs rose; hence, prices increased."],["nonetheless","no obstante","It was expensive; nonetheless, it was worth it."],["thereby","con lo cual","Sites were upgraded, thereby improving speed."],["whereby","por el cual","A system whereby users pay per GB."],["notably","notablemente, en particular","Several countries, notably Chile, grew fast."]]];
+const iweek=s=>Math.max(1,Math.min(AWL.length,s-IW0+1));
+
+// Tarea principal de cada día en las semanas IELTS (por fase: 2 diagnóstico, 3 técnica, 4 simulacros, 5 examen y cierre)
+const PRINCIPAL_IELTS={
+ 2:[["Writing Task 2 guiado","Lee un ensayo modelo y escribe uno propio con la tarjeta IELTS (sin presión de tiempo). Usa las frases útiles.",45],
+  ["Speaking Part 1 y 2","Responde una ronda de Part 1 y una cue card en la tarjeta IELTS. Grábate y escúchate.",30],
+  ["Reading académico","Haz un texto de Reading en 20 minutos (práctica gratis de British Council). Revisa los True/False/Not Given.",35],
+  ["Formato del examen","Estudia el formato de Listening y Reading en ielts.org. Haz una parte de Listening con tiempo.",35],
+  ["Writing Task 1","Describe un gráfico de la tarjeta IELTS en 20 minutos. Empieza con un resumen general (Overall, …).",30],
+  ["Simulacro de diagnóstico o 2 secciones","La primera semana: simulacro completo (anota tus bandas en la tarjeta IELTS). Las demás: Listening y Reading con tiempo.",150],
+  ["Descanso activo","Una serie o podcast en inglés sin presión. Repasa el vocabulario académico de la semana.",30]],
+ 3:[["Writing Task 2","Un ensayo de 250+ palabras en 40 minutos. Revísalo con la tarjeta IELTS y envíaselo a tu profesor.",50],
+  ["Clase de Speaking + Listening","Clase con tu profesor. Luego una parte de Listening tipo IELTS con tiempo.",60],
+  ["Reading + Writing Task 1","Un texto de Reading en 20 minutos y un gráfico de Task 1 en 20 minutos.",50],
+  ["Clase de Speaking + Listening","Clase con tu profesor. Practica una cue card con el cronómetro (1 min de preparación, 2 de habla).",60],
+  ["Corregir el ensayo","Reescribe el ensayo del lunes con las correcciones. Anota tus errores en la pestaña Errores.",40],
+  ["Dos secciones cronometradas","Listening completo (30 min) y Reading completo (60 min). Convierte tus aciertos a banda en la tarjeta IELTS.",120],
+  ["Descanso activo","Serie, podcast o charla TED en inglés. Repasa el vocabulario académico.",30]],
+ 4:[["Writing completo cronometrado","Task 1 + Task 2 en 60 minutos seguidos, como en el examen.",60],
+  ["Clase de Speaking (simulacro)","Pídele a tu profesor un Speaking completo (Part 1, 2 y 3) y una banda estimada.",45],
+  ["Reading completo","Los 3 textos en 60 minutos. Anota los tipos de pregunta que más fallas.",65],
+  ["Speaking Part 2 y 3","Tres cue cards con cronómetro y las preguntas de Part 3. Grábate.",40],
+  ["Revisión de errores","Repasa tus errores frecuentes y las frases útiles de Writing.",30],
+  ["Simulacro completo","Las 4 partes seguidas, con tiempo real. Anota tus bandas en la tarjeta IELTS.",180],
+  ["Revisión del simulacro","Corrige el simulacro de ayer y decide qué habilidad reforzar esta semana.",40]],
+ 5:[["Repaso ligero","Relee tus frases útiles de Writing y tus errores frecuentes. Nada nuevo.",30],
+  ["Speaking suave","Una ronda de Part 1 y una cue card, solo para soltarte.",20],
+  ["Listening corto","Una parte de Listening para mantener el oído.",25],
+  ["Logística del examen","Revisa la sede, la hora y lleva tu pasaporte. Duerme bien.",15],
+  ["Descanso","Descansa. Si quieres, una serie en inglés.",20],
+  ["Día de examen o práctica","Si es tu semana de examen: ¡a rendirlo! Si ya pasó: anota tus bandas y, si hace falta, prepara el One Skill Retake.",60],
+  ["Descanso","Descansa y celebra el avance.",15]]};
+
 
 // ---------- fechas ----------
 const mk=(y,m,d)=>new Date(y,m,d,12);
@@ -493,6 +700,9 @@ const dayIndex=d=>Math.round((mk(d.getFullYear(),d.getMonth(),d.getDate())-START
 const fecha=d=>d.getDate()+" "+MESES[d.getMonth()];
 const TOTAL_DAYS=TOTAL_WEEKS*7;
 const clampIdx=i=>Math.max(0,Math.min(TOTAL_DAYS-1,i));
+const semCorta=s=>s<IW0?`Semana base ${s}`:s<=23?`Semana IELTS ${s-IW0+1}`:`Post-examen ${s-23}`;
+const semLarga=s=>s<IW0?`Semana base ${s} de ${IW0-1}`:s<=23?`Semana IELTS ${s-IW0+1} de 17`:`Post-examen · semana ${s-23} de 3`;
+const rangoF=f=>fecha(addDays(START_D,(f.desde-1)*7))+" – "+fecha(addDays(START_D,f.hasta*7-1));
 const faseDe=s=>FASES.find(f=>s>=f.desde&&s<=f.hasta);
 function today(){const n=new Date();return mk(n.getFullYear(),n.getMonth(),n.getDate())}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -502,17 +712,17 @@ function tareas(idx){
   const COL={listening:"listen",anki:"vocab",shadowing:"shadow",hablar:"speak"};
   if(wd<5) DIARIAS.forEach(t=>list.push({id:t[0],t:t[1],d:t[2],m:t[3],col:COL[t[0]]}));
   else list.push({id:"anki",t:"Anki",d:"Repaso corto del día.",m:10,col:"vocab"});
-  const p=PRINCIPAL[f.n][wd];
+  const p=(f.n>=2?PRINCIPAL_IELTS:PRINCIPAL)[f.n][wd];
   list.push({id:"main",t:p[0],d:p[1],m:p[2],main:true,col:"flame"});
   return list;
 }
 
 // ---------- estado ----------
-let state={checks:{},hitos:{},scores:[],errores:[],vocab:{},pron:{},gram:{},vq:{},perfil:{},dicc:[]};
+let state={checks:{},hitos:{},scores:[],errores:[],vocab:{},pron:{},gram:{},vq:{},perfil:{},dicc:[],ielts:{mocks:[],ens:[],awl:{}}};
 let ref=null, mode="local", writing=Promise.resolve(), canWrite=true;
 const LS="ruta-ingles-v1";
 const IN_VIEWER=!!(window.claude&&window.claude.use);
-function loadLocal(){try{const s=localStorage.getItem(LS);if(s){const d=JSON.parse(s);state={checks:d.checks||{},hitos:d.hitos||{},scores:d.scores||[],errores:d.errores||[],vocab:d.vocab||{},pron:d.pron||{},gram:d.gram||{},vq:d.vq||{},perfil:d.perfil||{},dicc:d.dicc||[]}}}catch(e){}}
+function loadLocal(){try{const s=localStorage.getItem(LS);if(s){const d=JSON.parse(s);state={checks:d.checks||{},hitos:d.hitos||{},scores:d.scores||[],errores:d.errores||[],vocab:d.vocab||{},pron:d.pron||{},gram:d.gram||{},vq:d.vq||{},perfil:d.perfil||{},dicc:d.dicc||[],ielts:d.ielts||{mocks:[],ens:[],awl:{}}}}}catch(e){}}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
 function setStatus(t,warn){const el=document.getElementById("status");el.textContent=t;el.classList.toggle("warn",!!warn)}
 let pending=0, lastEdit=0;
@@ -584,7 +794,7 @@ function renderTop(){
   const pf=state.perfil||{}, nom=(pf.nombre||"").trim().split(/\s+/)[0], dx=diasExamen();
   document.getElementById("hello").textContent=nom?"Hola, "+nom:APPNAME;
   document.getElementById("avatar").innerHTML=avatarHTML(40);
-  document.getElementById("sub").textContent=(t<0?"Empieza el lunes 2 de noviembre":t>=TOTAL_DAYS?"Plan terminado":`Semana ${s} de ${TOTAL_WEEKS} · Fase ${faseDe(s).n}`)+(dx!=null&&dx>=0?` · ${dx===0?"¡Examen hoy!":"faltan "+dx+" días"}`:"");
+  document.getElementById("sub").textContent=(t<0?"Empieza el lunes 2 de noviembre":t>=TOTAL_DAYS?"Plan terminado":`${semLarga(s)} · ${faseDe(s).nombre.replace(/^IELTS: /,"")}`)+(dx!=null&&dx>=0?` · ${dx===0?"¡Examen hoy!":"faltan "+dx+" días"}`:"");
 }
 const APPNAME=document.getElementById("hello").textContent;
 const AVCOL=["#1f6feb","#0a8f9e","#e98a00","#d6336c","#7a4fd6","#178a47"];
@@ -632,11 +842,11 @@ function taskLinks(t,s){
 }
 const quizSel={};
 let openQ=false, openV=false, openR=false, openP=false, openE=false, estrWeek=null;
-const FOLDID={q:"quiz",v:"vocab",r:"grab",p:"pron",e:"estr"};
-const setOpen=(k,v)=>{if(k==="q")openQ=v;else if(k==="v")openV=v;else if(k==="r")openR=v;else if(k==="e")openE=v;else openP=v};
-const isOpen=k=>k==="q"?openQ:k==="v"?openV:k==="r"?openR:k==="e"?openE:openP;
+const FOLDID={q:"quiz",v:"vocab",r:"grab",p:"pron",e:"estr",i:"ielts"};
+const setOpen=(k,v)=>{if(k==="i")openI=v;else if(k==="q")openQ=v;else if(k==="v")openV=v;else if(k==="r")openR=v;else if(k==="e")openE=v;else openP=v};
+const isOpen=k=>k==="i"?openI:k==="q"?openQ:k==="v"?openV:k==="r"?openR:k==="e"?openE:openP;
 const chev='<span class="chev" aria-hidden="true"><svg><use href="#i-chev"/></svg></span>';
-function foldHead(key,open,eyebrow,title,badge,col){return `<button type="button" class="foldhead" data-fold="${key}" aria-expanded="${open}"><span><span class="eyebrow" style="color:var(--${col})">${eyebrow}</span><h3>${esc(title)}</h3>${open?"":`<span class="hint">Toca para ${key==="q"?"practicar":key==="v"?"ver la lista":key==="r"?"grabarte":key==="e"?"ver cómo se forman las oraciones":"practicar tu pronunciación"}</span>`}</span>${badge?`<span class="badge num">${badge}</span>`:"<span></span>"}${chev}</button>`}
+function foldHead(key,open,eyebrow,title,badge,col){return `<button type="button" class="foldhead" data-fold="${key}" aria-expanded="${open}"><span><span class="eyebrow" style="color:var(--${col})">${eyebrow}</span><h3>${esc(title)}</h3>${open?"":`<span class="hint">Toca para ${key==="q"?"practicar":key==="v"?"ver la lista":key==="r"?"grabarte":key==="e"?"ver cómo se forman las oraciones":key==="i"?"ver tu meta, Writing, Speaking y más":"practicar tu pronunciación"}</span>`}</span>${badge?`<span class="badge num">${badge}</span>`:"<span></span>"}${chev}</button>`}
 const gk=x=>x.w+":"+x.i+(x.t?":"+x.t:"");
 const gramWeeks=Object.keys(GRAM).map(Number).filter(k=>GRAM[k].q.length);
 function poolWeek(w){
@@ -690,7 +900,7 @@ function estrCard(s){
   if(!openE) return `<section class="card fold" id="estr" data-state="false" style="--fc:var(--c-gram);--fc-soft:var(--c-gram-soft)">${head}</section>`;
   return `<section class="card fold" id="estr" data-state="true" style="--fc:var(--c-gram);--fc-soft:var(--c-gram-soft)">${head}
     <label class="note" for="topicsel">${own?"Tema de esta semana. También puedes repasar otro:":"Semana de repaso: elige el tema que quieras repasar."}</label>
-    <select class="topicsel" id="topicsel">${Object.keys(ESTR).map(Number).map(k=>`<option value="${k}" ${k===ew?"selected":""}>Semana ${k} · ${esc(SEMANAS[k-1][0])}</option>`).join("")}</select>
+    <select class="topicsel" id="topicsel">${Object.keys(ESTR).map(Number).map(k=>`<option value="${k}" ${k===ew?"selected":""}>${semCorta(k)} · ${esc(SEMANAS[k-1][0])}</option>`).join("")}</select>
     ${ESTR[ew].map(sec=>`<div class="esec"><h4>${esc(sec.h)}</h4>${sec.r.map(r=>`<div class="er" style="--ec:${ECOL[r[0]][1]}"><span class="lb">${ECOL[r[0]][0]}</span><span></span><span class="fx">${esc(r[1])}</span><span class="ex">${esc(r[2])}</span><button class="say" type="button" data-say="${esc(r[2])}" aria-label="Escuchar ejemplo">🔊</button></div>`).join("")}</div>`).join("")}
     <div><a class="link" href="#quiz" data-open="q">Practicar este tema ↓</a></div>
   </section>`;
@@ -732,7 +942,7 @@ function bindQuiz(el,s){
     const w=SEMANAS[s-1], tema=GRAM[s]&&GRAM[s].q.length?w[0]:"repaso de gramática B1-B2 (tiempos verbales, condicionales, pasiva, modales, preposiciones)";
     quizBusy=true;renderHoy();
     try{const d=await sampleFn.json(`Crea 10 ejercicios nuevos de opción múltiple de inglés sobre: ${tema}.
-Alumno: ingeniero de RF peruano, nivel B1-B2, se prepara para Cambridge. Usa oraciones de trabajo en telecomunicaciones (sites, KPIs, 5G, reuniones, informes) y de la vida diaria.
+Alumno: ingeniero de RF peruano, nivel B1-B2, se prepara para el IELTS Academic (meta 6.5). Usa oraciones de trabajo en telecomunicaciones (sites, KPIs, 5G, reuniones, informes) y de la vida diaria.
 Cada oración tiene un hueco "___", 2 o 3 opciones y UNA sola respuesta correcta sin ambigüedad. Explicación corta en español.
 Responde SOLO con JSON: {"qs":[{"s":"oración con ___","o":["opción","opción"],"c":0,"w":"explicación"}]}`,{modelTier:"default",cache:false});
       const qs=(d&&d.qs||[]).filter(q=>q&&q.s&&Array.isArray(q.o)&&q.o.length>1&&q.c>=0&&q.c<q.o.length).map(q=>[String(q.s),q.o.map(String),+q.c,String(q.w||"")]);
@@ -758,7 +968,7 @@ function vocabCard(s){
   const vw=vocabWeek||Math.min(s,22), list=VOCAB[vw]||[], sabidas=list.filter((x,i)=>state.vocab[vw+":"+i]).length;
   let tot=0,totOk=0;for(const k in VOCAB){VOCAB[k].forEach((x,i)=>{tot++;if(state.vocab[k+":"+i])totOk++})}
   return `<section class="card fold" id="vocab" data-state="${openV}" style="--fc:var(--c-vocab);--fc-soft:var(--c-vocab-soft)">
-    ${foldHead("v",openV,"Vocabulario · semana "+vw,SEMANAS[vw-1][2],sabidas+"/"+list.length,"c-vocab")}
+    ${foldHead("v",openV,"Vocabulario · "+semCorta(vw),SEMANAS[vw-1][2],sabidas+"/"+list.length,"c-vocab")}
     ${!openV?"":`<div class="dayhead"><span class="note">Cambiar de semana</span>
       <div class="arrows"><button class="iconbtn" id="vprev" aria-label="Lista anterior" ${vw===1?"disabled":""}>‹</button><button class="iconbtn" id="vnext" aria-label="Lista siguiente" ${vw===22?"disabled":""}>›</button></div></div>
     ${s>22&&!vocabWeek?'<p class="note">Estas semanas son de repaso: recorre las listas anteriores y repasa las palabras que aún no marcas.</p>':""}
@@ -833,7 +1043,7 @@ function cargarGrabaciones(){if(!canRecord)return;idb.all().then(l=>{recList=(l|
 cargarGrabaciones();
 const mmss=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 function recCard(s){
-  const w=SEMANAS[s-1];
+  const w=SEMANAS[s-1].slice(); if(recTema) w[1]="IELTS Part 2: "+recTema;
   const head=foldHead("r",openR,"Speaking · grábate y revisa",w[1],recList.length?recList.length+" grab.":"","c-speak");
   if(!openR) return `<section class="card fold" id="grab" data-state="false" style="--fc:var(--c-speak);--fc-soft:var(--c-speak-soft)">${head}</section>`;
   const fb=rec.fb;
@@ -867,13 +1077,13 @@ function recCard(s){
 }
 function rerenderRec(){const y=scrollY;renderHoy();scrollTo(0,y)}
 async function empezarGrabacion(){
-  rec.error="";
+  rec.error="";prepararMic();
   try{
     const stream=await navigator.mediaDevices.getUserMedia({audio:true});
     const type=["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
     recMR=new MediaRecorder(stream,type?{mimeType:type}:undefined); recChunks=[];
     recMR.ondataavailable=e=>{if(e.data&&e.data.size)recChunks.push(e.data)};
-    recMR.onstop=()=>{stream.getTracks().forEach(t=>t.stop());
+    recMR.onstop=()=>{stream.getTracks().forEach(t=>t.stop());liberarMic();
       rec.blob=new Blob(recChunks,{type:recMR.mimeType||type||"audio/mp4"}); if(rec.url)URL.revokeObjectURL(rec.url); rec.url=URL.createObjectURL(rec.blob);
       rec.status="done"; rec.elapsed=Date.now()-rec.t0;
       const item={id:rec.t0,dur:rec.elapsed,blob:rec.blob,txt:rec.txt};
@@ -890,7 +1100,7 @@ async function empezarGrabacion(){
   }catch(e){rec.error="No pude usar el micrófono. Revisa en Ajustes > Safari > Micrófono que esté permitido.";rec.status="idle";rerenderRec()}
 }
 function detenerGrabacion(){clearInterval(recTimer);rec.status="stopping";try{recSR&&recSR.stop()}catch(e){}recSR=null;try{recMR&&recMR.state!=="inactive"&&recMR.stop()}catch(e){}}
-function promptRevision(txt,s){const w=SEMANAS[s-1];return `Eres un profesor de inglés que prepara a un ingeniero de RF peruano (nivel intermedio) para Cambridge B2/C1 y entrevistas de trabajo.
+function promptRevision(txt,s){const w=SEMANAS[s-1].slice();if(recTema)w[1]=recTema;return `Eres un profesor de inglés que prepara a un ingeniero de RF peruano (nivel intermedio) para el IELTS Academic (meta 6.5) y una maestría en Australia.
 Tema del speaking: "${w[1]}". Gramática de la semana: "${w[0]}".
 Esta es la transcripción de lo que dijo (viene de reconocimiento de voz; ignora la puntuación y las mayúsculas):
 """${txt}"""
@@ -921,15 +1131,17 @@ function bindRec(el,s){
 // ---------- pronunciación ----------
 const pron={i:0,res:null,listening:false,heard:"",sel:null};
 const CONTR={"i'm":"i am","you're":"you are","we're":"we are","they're":"they are","it's":"it is","that's":"that is","there's":"there is","can't":"cannot","don't":"do not","doesn't":"does not","didn't":"did not","isn't":"is not","won't":"will not","i'll":"i will","we'll":"we will","let's":"let us","i'd":"i would","what's":"what is"};
-function toks(t){return t.toLowerCase().replace(/[’`]/g,"'").replace(/(\d),(\d)/g,"$1$2").replace(/[-/]/g," ").replace(/[^a-z0-9' %.]/g," ").replace(/\.(?!\d)/g," ").split(/\s+/).filter(Boolean).flatMap(w=>(CONTR[w]||w).split(" ")).map(w=>w.replace(/^'+|'+$/g,"")).filter(Boolean)}
+function toks(t,keep){return (keep?t:t.toLowerCase()).replace(/[’`]/g,"'").replace(/(\d),(\d)/g,"$1$2").replace(/[-/]/g," ").replace(/[^a-zA-Z0-9' %.]/g," ").replace(/\.(?!\d)/g," ").split(/\s+/).filter(Boolean).flatMap(w=>(CONTR[w.toLowerCase()]||w).split(" ")).map(w=>w.replace(/^'+|'+$/g,"")).filter(Boolean)}
 function comparar(target,said){
-  const T=toks(target), S=toks(said), n=T.length, m=S.length, L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  const D=toks(target,true), T=toks(target), S=toks(said), n=T.length, m=S.length, L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
   for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=T[i]===S[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
   const ok=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(T[i]===S[j]){ok[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
   T.forEach((w,k)=>{if(/\d/.test(w)&&!ok[k])ok[k]=S.some(x=>x.replace(/\D/g,"")===w.replace(/\D/g,""))});
-  return {T,ok,score:n?Math.round(ok.filter(Boolean).length/n*100):0};
+  return {T,D,ok,score:n?Math.round(ok.filter(Boolean).length/n*100):0};
 }
-function tipPara(w){
+// siglas (RF, KPI, 5G) se dicen letra por letra; "i" suelta es el pronombre "I"
+function palabraHablada(w){if(/^[A-Z0-9]{2,}$/.test(w)&&/[A-Z]/.test(w))return w.split("").join(" ");if(w.toLowerCase()==="i")return"I";return w}
+function tipPara(w){w=w.toLowerCase();
   const t=[];
   if(/^s[ptkcmnlw]/.test(w))t.push("No agregues «e» al inicio: s-"+w.slice(1)+", no «e-"+w+"».");
   if(/[^e]ed$/.test(w)||/eed$/.test(w)===false&&/ed$/.test(w))t.push("La -ed final suena /t/ (worked), /d/ (planned) o /id/ solo después de t o d (needed).");
@@ -953,24 +1165,32 @@ try{if(window.speechSynthesis){elegirVoz();speechSynthesis.onvoiceschanged=elegi
 // y reproducir un audio mudo para que el sistema trate la app como reproductor.
 let mudoEl=null;
 function activarAudio(){
+  if(pron.listening||rec.status==="recording")return;
   try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
   try{if(!mudoEl){mudoEl=new Audio("data:audio/wav;base64,UklGRqQMAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YYAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==");mudoEl.loop=true;mudoEl.setAttribute("playsinline","");mudoEl.volume=0.01}const pr=mudoEl.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}
 }
 function soltarAudio(){try{mudoEl&&mudoEl.pause()}catch(e){}}
+// antes de usar el micrófono: soltar el modo "solo reproducción", si no iOS no entrega la voz
+function prepararMic(){try{mudoEl&&mudoEl.pause()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+  try{if(navigator.audioSession)navigator.audioSession.type="play-and-record"}catch(e){}}
+function liberarMic(){try{if(navigator.audioSession)navigator.audioSession.type="auto"}catch(e){}}
 function hablar(txt,rate){
   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast("Este navegador no puede leer en voz alta");return}
   activarAudio();
-  const decir=()=>{try{const u=new SpeechSynthesisUtterance(txt);u.lang="en-US";u.rate=rate||.9;u.volume=1;if(!vozEN)elegirVoz();if(vozEN)u.voice=vozEN;
+  const suelta=!/\s/.test(txt.trim());
+  const decir=()=>{try{const u=new SpeechSynthesisUtterance(suelta?txt.trim()+".":txt);u.lang="en-US";u.rate=rate||.9;u.volume=1;if(!vozEN)elegirVoz();if(vozEN)u.voice=vozEN;
     let empezo=false;u.onstart=()=>{empezo=true};u.onend=()=>setTimeout(()=>{if(!speechSynthesis.speaking)soltarAudio()},400);
     u.onerror=e=>{if(e&&e.error!=="interrupted"&&e.error!=="canceled")toast("No se pudo reproducir. Quita el modo silencio y sube el volumen.")};
     speechSynthesis.resume();speechSynthesis.speak(u);
     setTimeout(()=>{if(!empezo&&!speechSynthesis.speaking)toast("¿No suena? Quita el modo silencio del iPhone y sube el volumen.")},1800)}catch(e){toast("No se pudo reproducir el audio")}};
-  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(decir,250)}else decir();
+  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(decir,250)}
+  else if(!hablar._listo){hablar._listo=true;try{const z=new SpeechSynthesisUtterance(" ");z.volume=0;speechSynthesis.speak(z)}catch(e){}setTimeout(decir,180)}
+  else decir();
 }
 const pronList=s=>(VOCAB[Math.min(s,22)]||[]).map(x=>x[2]);
 function pronCard(s){
   const L=pronList(s), sw=Math.min(s,22), done=L.filter((x,i)=>(state.pron[sw+":"+i]||0)>=90).length;
-  const head=foldHead("p",openP,"Pronunciación · semana "+sw,"Di frases de tu trabajo en voz alta",done+"/"+L.length,"c-shadow");
+  const head=foldHead("p",openP,"Pronunciación · "+semCorta(sw),"Di frases de tu trabajo en voz alta",done+"/"+L.length,"c-shadow");
   if(!openP) return `<section class="card fold" id="pron" data-state="false" style="--fc:var(--c-shadow);--fc-soft:var(--c-shadow-soft)">${head}</section>`;
   const i=Math.min(pron.i,L.length-1), target=L[i]||"", best=state.pron[sw+":"+i], r=pron.res;
   return `<section class="card fold" id="pron" data-state="true" style="--fc:var(--c-shadow);--fc-soft:var(--c-shadow-soft)">${head}
@@ -978,44 +1198,309 @@ function pronCard(s){
       <div class="arrows"><button class="iconbtn" id="pprev" aria-label="Frase anterior" ${i===0?"disabled":""}>‹</button><button class="iconbtn" id="pnext" aria-label="Frase siguiente" ${i>=L.length-1?"disabled":""}>›</button></div></div>
     <div class="target">${esc(target)}</div>
     <div class="prow"><button class="btn ghost" id="plisten" type="button">🔊 Escuchar</button><button class="btn ghost" id="pslow" type="button">Lento</button></div><p class="note" style="margin-top:-6px">Si no suena con el iPhone en silencio, desactiva el modo silencio (botón lateral) y sube el volumen.</p>
-    <div class="prow">${SR?`<button class="micbig${pron.listening?" on":""}" id="pmic" type="button" aria-label="${pron.listening?"Detener":"Decir la frase"}"><svg><use href="#${pron.listening?"i-stop":"i-mic"}"/></svg></button><span class="note">${pron.listening?"Escuchando… di la frase":"Toca y di la frase"}</span>`:`<span class="note">Toca el recuadro, luego el <b>micrófono del teclado</b>, y di la frase.</span>`}</div>
-    <textarea id="pheard" style="min-height:64px;font:500 14.5px var(--body)" placeholder="Aquí aparece lo que el celular entendió">${esc(pron.heard)}</textarea>
+    ${SR&&!srFalla?`<div class="prow"><button class="micbig${pron.listening?" on":""}" id="pmic" type="button" aria-label="${pron.listening?"Detener":"Decir la frase"}"><svg><use href="#${pron.listening?"i-stop":"i-mic"}"/></svg></button><span class="note">${pron.listening?"Escuchando… di la frase":"Toca y di la frase"}</span></div>`
+      :`<div class="tip" style="background:var(--c-shadow-soft)"><b>Dicta la frase con el teclado</b><span>1. Toca el recuadro de abajo. 2. Toca el <b>🎤</b> del teclado (abajo a la derecha). 3. Di la frase. Se compara sola al terminar.</span>${SR?'<button class="sbtn" id="pretry" type="button" style="align-self:flex-start">Probar otra vez el micrófono de la app</button>':""}</div>`}
+    <textarea id="pheard" style="min-height:64px;font:500 14.5px var(--body)" placeholder="${SR&&!srFalla?"Aquí aparece lo que el celular entendió":"Toca aquí y luego el 🎤 del teclado"}">${esc(pron.heard)}</textarea>
     <div><button class="btn" id="pcheck" type="button">Comparar</button></div>
     ${r?`<div class="fb">
       <div class="prow"><span class="pscore num" style="color:${r.score>=90?"var(--good)":r.score>=70?"var(--c-vocab)":"var(--c-speak)"}">${r.score}%</span><span class="note">${r.score>=90?"¡Se te entendió muy bien!":r.score>=70?"Bien. Repite las palabras en rojo.":"Varias palabras no se entendieron. Escucha y vuelve a intentar."}</span></div>
-      <div class="words">${r.T.map((w,k)=>`<button type="button" class="wd2 ${r.ok[k]?"ok":"bad"}" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>
-      ${pron.sel?`<div class="tip"><b>${esc(pron.sel)}</b> <span class="prow"><button class="sbtn" id="psay" type="button">🔊 Escuchar palabra</button><a class="link" href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(pron.sel)}" target="_blank" rel="noopener">Pronunciación en Cambridge ↗</a></span>${tipPara(pron.sel).map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:(r.ok.some(x=>!x)?'<p class="note">Toca una palabra en rojo para escucharla y ver un consejo.</p>':"")}
+      <div class="words">${r.T.map((w,k)=>{const dw=(r.D&&r.D[k])||w;return `<button type="button" class="wd2 ${r.ok[k]?"ok":"bad"}" data-w="${esc(dw)}">${esc(dw)}</button>`}).join("")}</div>
+      ${pron.sel?`<div class="tip"><b>${esc(pron.sel)}</b> <span class="prow"><button class="sbtn" id="psay" type="button">🔊 Escuchar</button><button class="sbtn" id="pslow2" type="button">🐢 Lento</button><a class="link" href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(pron.sel.toLowerCase())}" target="_blank" rel="noopener">Pronunciación en Cambridge ↗</a></span>${tipPara(pron.sel).map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:(r.ok.some(x=>!x)?'<p class="note">Toca una palabra en rojo para escucharla y ver un consejo.</p>':"")}
     </div>`:""}
     <p class="note">Las palabras en rojo son las que el celular no reconoció: suele ser señal de que esa pronunciación no se entiende bien. No mide tu acento con detalle.</p>
   </section>`;
 }
 let pronSR=null;
+const SRKEY="ruta-ingles-srfalla";
+let srFalla=false; try{srFalla=localStorage.getItem(SRKEY)==="1"}catch(e){}
+const marcarSrFalla=v=>{srFalla=v;try{localStorage.setItem(SRKEY,v?"1":"0")}catch(e){}};
+let pronAuto=null, pronVacios=0;
 function bindPron(el,s){
   if(!el.querySelector("#pheard")) return;
   const L=pronList(s), sw=Math.min(s,22), i=Math.min(pron.i,L.length-1), target=L[i];
-  const ta=el.querySelector("#pheard"); ta.oninput=()=>{pron.heard=ta.value};
+  const ta=el.querySelector("#pheard");
+  // al dictar con el teclado, compara solo cuando dejas de hablar
+  ta.oninput=()=>{pron.heard=ta.value;clearTimeout(pronAuto);if(ta.value.trim().split(/\s+/).length>=2)pronAuto=setTimeout(()=>{if(document.activeElement===ta||true){ta.blur();check()}},1800)};
+  const rt=el.querySelector("#pretry"); if(rt) rt.onclick=()=>{marcarSrFalla(false);rerenderRec()};
   el.querySelector("#pprev").onclick=()=>{pron.i=Math.max(0,i-1);pron.res=null;pron.heard="";pron.sel=null;rerenderRec()};
   el.querySelector("#pnext").onclick=()=>{pron.i=Math.min(L.length-1,i+1);pron.res=null;pron.heard="";pron.sel=null;rerenderRec()};
   el.querySelector("#plisten").onclick=()=>hablar(target,.9);
   el.querySelector("#pslow").onclick=()=>hablar(target,.6);
-  const check=()=>{pron.heard=ta.value.trim();if(!pron.heard){toast("Primero di la frase");return}
+  const check=()=>{const tx=document.getElementById("pheard")||ta;pron.heard=tx.value.trim();if(!pron.heard){toast("Primero di la frase");return}
     pron.res=comparar(target,pron.heard);pron.sel=null;const k=sw+":"+i;
     if(pron.res.score>(state.pron[k]||0)){state.pron[k]=pron.res.score;persist()}
     if(pron.res.score>=90)toast("¡Muy bien!");rerenderRec()};
   el.querySelector("#pcheck").onclick=check;
-  el.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{pron.sel=b.dataset.w;hablar(pron.sel,.7);rerenderRec()});
-  const ps=el.querySelector("#psay");if(ps)ps.onclick=()=>hablar(pron.sel,.6);
+  el.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{pron.sel=b.dataset.w;hablar(palabraHablada(pron.sel),.9);rerenderRec()});
+  const ps=el.querySelector("#psay");if(ps)ps.onclick=()=>hablar(palabraHablada(pron.sel),.9);
+  const ps2=el.querySelector("#pslow2");if(ps2)ps2.onclick=()=>hablar(palabraHablada(pron.sel),.65);
+  // prepara el audio desde el primer toque para que no se corte el inicio de la palabra
+  el.querySelector("#pron").addEventListener("pointerdown",()=>{try{activarAudio()}catch(e){}},{once:true});
   const mic=el.querySelector("#pmic");
   if(mic) mic.onclick=()=>{
     if(pron.listening){try{pronSR&&pronSR.stop()}catch(e){}return}
-    try{pronSR=new SR();pronSR.lang="en-US";pronSR.interimResults=true;pronSR.continuous=false;
-      pronSR.onresult=ev=>{let t="";for(let k=0;k<ev.results.length;k++)t+=ev.results[k][0].transcript;pron.heard=t;const x=document.getElementById("pheard");if(x)x.value=t};
-      pronSR.onend=()=>{pron.listening=false;if(pron.heard.trim()){const x=document.getElementById("pheard");if(x)x.value=pron.heard;check()}else rerenderRec()};
-      pronSR.onerror=e=>{pron.listening=false;toast(e&&e.error==="not-allowed"?"Permite el micrófono para practicar":"No te escuché. Usa el micrófono del teclado.");rerenderRec()};
+    prepararMic();let vigia=null,oyo=false;
+    try{pronSR=new SR();pronSR.lang="en-US";pronSR.interimResults=true;pronSR.continuous=true;let calla=null;
+      vigia=setTimeout(()=>{if(pron.listening&&!oyo){try{pronSR.abort()}catch(e){}pron.listening=false;liberarMic();
+        marcarSrFalla(true);toast("El micrófono de la app no captó tu voz. Usa el 🎤 del teclado (abajo).");rerenderRec()}},7000);
+      pronSR.onresult=ev=>{oyo=true;let t="";for(let k=0;k<ev.results.length;k++)t+=(k?" ":"")+ev.results[k][0].transcript.trim();pron.heard=t;/* espera 1.8 s de silencio antes de cortar, para no perder el final de la frase */clearTimeout(calla);calla=setTimeout(()=>{try{pronSR.stop()}catch(e){}},1800);const x=document.getElementById("pheard");if(x)x.value=t};
+      pronSR.onend=()=>{clearTimeout(vigia);clearTimeout(calla);liberarMic();const was=pron.listening;pron.listening=false;const nO=pron.heard.trim().split(/\s+/).filter(Boolean).length,nT=target.split(/\s+/).length;if(nO&&nO<Math.ceil(nT*.5)){const x=document.getElementById("pheard");if(x)x.value=pron.heard;toast("Se cortó a la mitad. Toca el micrófono y di la frase completa sin pausas largas.");rerenderRec();return}if(pron.heard.trim()){const x=document.getElementById("pheard");if(x)x.value=pron.heard;check()}else{if(was&&!srFalla){pronVacios=(pronVacios||0)+1;if(pronVacios>=2){marcarSrFalla(true);toast("El micrófono de la app no funciona aquí. Usa el 🎤 del teclado.")}}rerenderRec()}};
+      pronSR.onerror=e=>{clearTimeout(vigia);clearTimeout(calla);liberarMic();if(!pron.listening)return;pron.listening=false;const er=e&&e.error;
+        if(er==="no-speech"){toast("No te escuché. Toca de nuevo y habla un poco más fuerte.");rerenderRec();return}
+        marcarSrFalla(true);
+        toast(er==="not-allowed"||er==="service-not-allowed"?"El iPhone no deja usar el micrófono aquí. Usa el 🎤 del teclado.":"Usa el 🎤 del teclado para dictar la frase.");rerenderRec()};
       pron.heard="";pron.res=null;pron.listening=true;pronSR.start();rerenderRec()}
     catch(e){pron.listening=false;toast("Usa el micrófono del teclado");rerenderRec()}};
 }
 
+// ---------- IELTS: tarjeta ----------
+const ITKEY="ruta-ingles-itab", IDRAFT="ruta-ingles-ieltsdraft";
+let itab="meta"; try{itab=localStorage.getItem(ITKEY)||"meta"}catch(e){}
+let openI=false;
+const ist=()=>{if(!state.ielts)state.ielts={mocks:[],ens:[],awl:{}};const x=state.ielts;x.mocks=x.mocks||[];x.ens=x.ens||[];x.awl=x.awl||{};return x};
+let iw={task:2,i:null,fb:null,ver:null,busy:false,ai:null}; // writing
+let isp={p1:null,p2:null,show3:false}; // speaking
+let itimer={left:0,total:0,label:"",run:false,fase:"",end:null}, itimerH=null;
+let mockForm=false;
+function idraft(){try{return JSON.parse(localStorage.getItem(IDRAFT)||"null")||{}}catch(e){return {}}}
+function guardarDraft(o){try{localStorage.setItem(IDRAFT,JSON.stringify(Object.assign(idraft(),o)))}catch(e){}}
+const rerI=()=>{const y=scrollY;renderHoy();scrollTo(0,y)};
+const fmtB=b=>b==null||isNaN(b)?"–":(+b).toFixed(1);
+const palabras=t=>(t.match(/[A-Za-zÀ-ÿ0-9’'-]+/g)||[]).length;
+
+function timerTxt(){const m=Math.floor(itimer.left/60),s=itimer.left%60;return m+":"+String(s).padStart(2,"0")}
+function iniciarTimer(seg,label,fase,end){clearInterval(itimerH);itimer={left:seg,total:seg,label,run:true,fase:fase||"",end:end||null};
+  itimerH=setInterval(()=>{itimer.left--;const e=document.getElementById("itime");if(e)e.textContent=timerTxt();
+    const b=document.getElementById("ibar");if(b)b.style.width=(100-itimer.left/itimer.total*100)+"%";
+    if(itimer.left<=0){clearInterval(itimerH);itimer.run=false;try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+      const f=itimer.end;if(f)f();else{toast("¡Tiempo!");rerI()}}},1000);rerI()}
+function pararTimer(){clearInterval(itimerH);itimer.run=false;itimer.left=0;rerI()}
+function timerHTML(){if(!itimer.run)return "";return `<div class="itimer"><div class="dayhead"><span><span class="eyebrow">${esc(itimer.label)}</span><span class="num big2" id="itime">${timerTxt()}</span></span><button class="sbtn" id="istop" type="button">Detener</button></div><div class="bar"><span id="ibar" style="width:${100-itimer.left/itimer.total*100}%"></span></div></div>`}
+
+// gráfico de Task 1 dibujado en SVG
+function graficoT1(g){
+  const C=["var(--accent)","var(--c-speak)","var(--c-vocab)","var(--c-gram)"];
+  if(g.tipo==="proceso") return `<ol class="iproc">${g.pasos.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>`;
+  if(g.tipo==="table") return `<div class="scroll"><table><thead><tr><th>${esc(g.unidad)}</th>${g.series.map(s=>`<th>${esc(s[0])}</th>`).join("")}</tr></thead><tbody>${g.cats.map((c,i)=>`<tr><td>${esc(c)}</td>${g.series.map(s=>`<td class="num">${s[1][i]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const W=340,H=190,L=34,B=28,T=10,R=g.tipo==="line"?20:8, all=g.series.flatMap(s=>s[1]), n=g.cats.length;
+  const raw=Math.max(...all)/4, mag=Math.pow(10,Math.floor(Math.log10(raw))), step=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw), mx=step*Math.ceil(Math.max(...all)/step);
+  const Y=v=>T+(H-T-B)*(1-v/mx), X=i=>L+(W-L-R)*(g.tipo==="line"?(n===1?.5:i/(n-1)):(i+.5)/n);
+  const ticks=[];for(let v=0;v<=mx+1e-9;v+=step)ticks.push(+v.toFixed(2));
+  let svg=`<svg viewBox="0 0 ${W} ${H}" class="ichart" role="img" aria-label="${esc(g.titulo)}">`;
+  ticks.forEach(t=>{svg+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${L-4}" y="${Y(t)+3}" text-anchor="end" font-size="9" fill="var(--muted)">${t}</text>`});
+  g.cats.forEach((c,i)=>{svg+=`<text x="${X(i)}" y="${H-B+14}" text-anchor="middle" font-size="9" fill="var(--muted)">${esc(c)}</text>`});
+  if(g.tipo==="line") g.series.forEach((s,k)=>{svg+=`<polyline fill="none" stroke="${C[k]}" stroke-width="2.2" points="${s[1].map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`+s[1].map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="2.8" fill="${C[k]}"/>`).join("")});
+  else{const bw=(W-L-R)/n*.8/g.series.length;g.series.forEach((s,k)=>s[1].forEach((v,i)=>{const x=X(i)-bw*g.series.length/2+k*bw;svg+=`<rect x="${x}" y="${Y(v)}" width="${bw-1.5}" height="${Y(0)-Y(v)}" rx="2" fill="${C[k]}"/>`}))}
+  svg+=`</svg>`;
+  return svg+`<div class="ileg">${g.series.map((s,k)=>`<span><i style="background:${C[k]}"></i>${esc(s[0])}</span>`).join("")}<span class="note">${esc(g.unidad)}</span></div>`;
+}
+
+// revisión local del ensayo
+function revisarEnsayo(txt,task){
+  const t=txt.trim(), low=" "+t.toLowerCase().replace(/[’]/g,"'")+" ", n=palabras(t), min=task===1?150:250, out=[];
+  const pars=t.split(/\n\s*\n|\n/).map(x=>x.trim()).filter(x=>x.length>20).length;
+  out.push(n>=min?{ok:1,m:`${n} palabras (mínimo ${min}).`}:{ok:0,m:`Solo ${n} palabras: el mínimo es ${min}. Escribir menos baja tu banda en Task ${task===1?"Achievement":"Response"}.`});
+  if(task===1){
+    out.push(pars>=3?{ok:1,m:`${pars} párrafos: introducción, resumen y detalles.`}:{ok:0,m:"Usa al menos 3 párrafos: introducción, resumen general (overview) y detalles."});
+    out.push(/\b(overall|in general|it is clear that|it is noticeable that)\b/.test(low)?{ok:1,m:"Tiene resumen general (overview)."}:{ok:0,m:"Falta el resumen general: empieza un párrafo con «Overall, …». Sin overview es difícil pasar de 5 en Task Achievement."});
+    if(/\b(i think|i believe|in my opinion)\b/.test(low))out.push({ok:0,m:"No des tu opinión en Task 1: solo describe los datos."});
+    out.push(/\d/.test(t)?{ok:1,m:"Incluye cifras del gráfico."}:{ok:0,m:"Incluye cifras concretas del gráfico para apoyar las comparaciones."});
+  }else{
+    out.push(pars>=4?{ok:1,m:`${pars} párrafos: introducción, 2 de desarrollo y conclusión.`}:{ok:0,m:"Usa 4 o 5 párrafos: introducción, 2 o 3 de desarrollo y conclusión."});
+    out.push(/\b(in my opinion|i believe|i strongly|i agree|i disagree|i partly agree|in my view|this essay will)\b/.test(low)?{ok:1,m:"Tu postura está clara."}:{ok:0,m:"Deja clara tu postura desde la introducción («I strongly believe that …»)."});
+    out.push(/\b(in conclusion|to conclude|to sum up|in summary)\b/.test(low)?{ok:1,m:"Tiene conclusión."}:{ok:0,m:"Cierra con una conclusión («In conclusion, …») que repita tu postura."});
+    out.push(/\b(for example|for instance|such as|a clear example)\b/.test(low)?{ok:1,m:"Usa ejemplos."}:{ok:0,m:"Apoya cada idea con un ejemplo («For instance, in Peru, …»)."});
+  }
+  const con=CONECTORES.filter(c=>low.includes(" "+c+" ")||low.includes(" "+c+",")||low.includes(" "+c+"."));
+  out.push(con.length>=4?{ok:1,m:`${con.length} conectores distintos (${con.slice(0,5).join(", ")}${con.length>5?"…":""}).`}:{ok:0,m:`Solo ${con.length} conector${con.length===1?"":"es"} distinto${con.length===1?"":"s"}. Usa más (however, moreover, as a result, whereas) para mejorar Coherence and Cohesion.`});
+  const contr=(low.match(/\b(don't|doesn't|can't|won't|isn't|aren't|it's|i'm|they're|didn't|wasn't|shouldn't|wouldn't|couldn't|that's|there's)\b/g)||[]);
+  if(contr.length)out.push({ok:0,m:`Evita contracciones en escritura académica: ${[...new Set(contr)].slice(0,4).join(", ")} → do not, cannot, it is…`});
+  const inf=["a lot of","lots of","stuff","thing","things","kids","gonna","wanna","really","nowadays people","get better","okay","ok"].filter(w=>low.includes(" "+w+" "));
+  if(inf.length)out.push({ok:0,m:`Palabras informales: ${inf.join(", ")}. Prueba: a large number of, children, improve, significant.`});
+  const STOP=new Set("the a an and or but of to in on at for with by is are was were be been this that these those it its as from which who their there they them more most than also can will would should have has had not very such into over about between other people".split(" "));
+  const cnt={};(low.match(/[a-z']{4,}/g)||[]).forEach(w=>{if(!STOP.has(w))cnt[w]=(cnt[w]||0)+1});
+  const rep=Object.entries(cnt).filter(([w,c])=>c>=(task===1?5:6)).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  if(rep.length)out.push({ok:0,m:`Palabras repetidas: ${rep.map(([w,c])=>w+" ("+c+")").join(", ")}. Usa sinónimos para mejorar Lexical Resource.`});
+  const frases=t.split(/[.!?]+/).map(x=>x.trim()).filter(Boolean), largas=frases.filter(x=>palabras(x)>40).length;
+  if(largas)out.push({ok:0,m:`${largas} oración${largas===1?"":"es"} de más de 40 palabras: divídelas para que se entiendan mejor.`});
+  if(frases.length&&!frases.some(x=>/\b(which|who|whereas|although|while|because|if|unless|when)\b/i.test(x)))out.push({ok:0,m:"Usa oraciones complejas (which, although, if, whereas) para mejorar Grammatical Range."});
+  return out;
+}
+function promptEnsayo(txt,task,q){return `Eres examinador certificado de IELTS Academic. Evalúa este Writing Task ${task} de un ingeniero de telecomunicaciones peruano que necesita 6.5 (mínimo 6.0 en cada habilidad).
+Pregunta: """${q}"""
+Respuesta del alumno: """${txt}"""
+Usa los descriptores públicos de banda de IELTS. Escribe las explicaciones en español, cortas y concretas.
+Responde SOLO con JSON con esta forma:
+{"banda":6.0,"criterios":[{"c":"${task===1?"Task Achievement":"Task Response"}","b":6.0,"nota":"..."},{"c":"Coherence and Cohesion","b":6.0,"nota":"..."},{"c":"Lexical Resource","b":6.0,"nota":"..."},{"c":"Grammatical Range and Accuracy","b":6.0,"nota":"..."}],"errores":[{"dijiste":"frase exacta","correcto":"corrección","tipo":"Tiempos verbales|Preposiciones|Vocabulario|Artículos|Concordancia|Orden de palabras|Otro","explicacion":"por qué"}],"mejorar":"lo más importante que debe cambiar para subir medio punto"}`}
+
+function ieltsCard(s){
+  const I=ist(), dx=diasExamen(), pf=state.perfil||{}, last=I.mocks.length?[...I.mocks].sort((a,b)=>a.f<b.f?1:-1)[0]:null;
+  const f=ifase(s), badge=dx!=null&&dx>=0?dx+" días":last?"Banda "+fmtB(last.o):"6.5";
+  const head=foldHead("i",openI,"IELTS Academic · meta 6.5"+(f?" · "+f.nombre:""),dx!=null&&dx>=0?(dx===0?"¡Tu examen es hoy!":"Faltan "+dx+" días para tu examen"):"Prepárate para el IELTS",badge,"accent");
+  if(!openI) return `<section class="card fold" id="ielts" data-state="false" style="--fc:var(--accent);--fc-soft:var(--accent-soft)">${head}</section>`;
+  const TABS=[["meta","Meta"],["w","Writing"],["s","Speaking"],["rl","Reading y Listening"],["v","Vocabulario"]];
+  let body="";
+  if(itab==="meta") body=ieltsMeta(s,I,last,dx,pf,f);
+  else if(itab==="w") body=ieltsWriting(I);
+  else if(itab==="s") body=ieltsSpeaking();
+  else if(itab==="rl") body=ieltsRL();
+  else body=ieltsVocab(s,I);
+  return `<section class="card fold" id="ielts" data-state="true" style="--fc:var(--accent);--fc-soft:var(--accent-soft)">${head}
+    <div class="itabs" role="tablist">${TABS.map(t=>`<button type="button" role="tab" class="itab" data-itab="${t[0]}" aria-selected="${itab===t[0]}">${t[1]}</button>`).join("")}</div>
+    ${timerHTML()}${body}</section>`;
+}
+function ieltsMeta(s,I,last,dx,pf,f){
+  const ms=[...I.mocks].sort((a,b)=>a.f<b.f?1:-1);
+  const sk=[["l","Listening"],["r","Reading"],["w","Writing"],["s","Speaking"]];
+  const opt=(id,v)=>`<select id="${id}">${["",...Array.from({length:19},(_,i)=>(i/2).toFixed(1))].reverse().map(o=>`<option value="${o}" ${String(v)===o?"selected":""}>${o||"–"}</option>`).join("")}</select>`;
+  return `${!pf.fecha?`<div class="fbi"><b>Fija la fecha de tu examen</b><span class="note">Tu plan apunta a rendirlo la 2.ª semana de abril.</span><div class="btnrow"><button class="btn" id="ifecha" type="button">Usar el 10 de abril de 2027</button><button class="btn ghost" id="iperfil" type="button">Elegir otra fecha</button></div></div>`:""}
+    ${f?`<div class="tip"><b>Esta semana: ${esc(f.nombre)}</b><span>${esc(f.foco)}</span></div>`:`<div class="tip"><b>La preparación IELTS empieza el lunes 14 de diciembre</b><span>Mientras tanto, sigue con tu rutina de gramática y vocabulario.</span></div>`}
+    <div class="ibands">${sk.map(([k,n])=>{const v=last?last[k]:null,ok=v!=null&&v>=IELTS_META.min;return `<div class="iband${v==null?"":ok?" ok":" low"}"><span class="note">${n}</span><b class="num">${fmtB(v)}</b><span class="note">meta 6.0+</span></div>`}).join("")}
+      <div class="iband tot${last?(last.o>=IELTS_META.total?" ok":" low"):""}"><span class="note">General</span><b class="num">${last?fmtB(last.o):"–"}</b><span class="note">meta 6.5</span></div></div>
+    <p class="note">${last?`Último simulacro: ${esc(last.f)}.${(()=>{const low=sk.filter(([k])=>last[k]<IELTS_META.min).map(x=>x[1]);return low.length?" Refuerza: <b>"+low.join(", ")+"</b>.":last.o>=IELTS_META.total?" ¡Ya estás en tu meta! Mantén el nivel.":" Te falta subir el promedio general."})()}`:"Aún no anotas simulacros. Haz uno de diagnóstico y anota tus bandas."}</p>
+    ${mockForm?`<form class="iform" id="imockf">
+      <label class="field" for="imf">Fecha<input type="date" id="imf" value="${key(today())}" required></label>
+      <div class="igrid">${sk.map(([k,n])=>`<label class="field" for="im${k}">${n}${opt("im"+k,"")}</label>`).join("")}</div>
+      <p class="note">¿Tienes aciertos de Listening o Reading (sobre 40)? Conviértelos:</p>
+      <div class="igrid"><label class="field" for="irawl">Aciertos Listening<input type="number" id="irawl" min="0" max="40" inputmode="numeric"></label><label class="field" for="irawr">Aciertos Reading<input type="number" id="irawr" min="0" max="40" inputmode="numeric"></label></div>
+      <div class="btnrow"><button class="btn" type="submit" ${canWrite?"":"disabled"}>Guardar simulacro</button><button class="btn ghost" id="imcancel" type="button">Cancelar</button></div></form>`
+    :`<div class="btnrow"><button class="btn" id="imock" type="button">Anotar un simulacro</button></div>`}
+    ${ms.length?`<div class="scroll"><table><thead><tr><th>Fecha</th><th>L</th><th>R</th><th>W</th><th>S</th><th>Gral.</th><th></th></tr></thead><tbody>${ms.map(m=>`<tr><td>${esc(m.f)}</td>${sk.map(([k])=>`<td class="num${m[k]<IELTS_META.min?" bad":""}">${fmtB(m[k])}</td>`).join("")}<td class="num"><b>${fmtB(m.o)}</b></td><td><button class="iconbtn" data-idel="${esc(m.id)}" aria-label="Borrar simulacro">×</button></td></tr>`).join("")}</tbody></table></div>`:""}
+    <p class="note">La banda general es el promedio de las 4, redondeado al 0.5 más cercano (6.25 sube a 6.5; 6.75 sube a 7). La conversión de aciertos es aproximada.</p>`;
+}
+function ieltsWriting(I){
+  const d=idraft(), task=iw.task, n1=T1.length, n2=T2.length;
+  if(iw.i==null||iw.i>=(task===1?n1:n2)) iw.i=d["i"+task]!=null?d["i"+task]:Math.floor(Math.random()*(task===1?n1:n2));
+  const g=task===1?T1[iw.i]:null, q=task===1?g.q+" Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.":T2[iw.i][0]+" Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.";
+  const txt=d["t"+task+":"+iw.i]||"", n=palabras(txt), min=task===1?150:250, mins=task===1?20:40;
+  const ver=iw.ver!=null?I.ens.find(e=>e.id===iw.ver):null;
+  if(ver) return `<div class="dayhead"><span class="eyebrow">Ensayo guardado · ${esc(ver.f)} · Task ${ver.task}</span><button class="sbtn" id="iwback" type="button">‹ Volver</button></div>
+    <p class="iq">${esc(ver.q)}</p><div class="iessay">${esc(ver.txt).replace(/\n/g,"<br>")}</div><p class="note">${ver.n} palabras${ver.b?" · banda estimada "+fmtB(ver.b):""}</p>`;
+  return `<div class="seg"><button type="button" data-itask="1" aria-pressed="${task===1}">Task 1 · gráfico</button><button type="button" data-itask="2" aria-pressed="${task===2}">Task 2 · ensayo</button></div>
+    <div class="dayhead"><span class="eyebrow">${task===1?"Pregunta "+(iw.i+1)+" de "+n1:"Pregunta "+(iw.i+1)+" de "+n2+" · "+esc(T2[iw.i][1])}</span><button class="sbtn" id="iwnext" type="button">Otra pregunta ›</button></div>
+    ${task===1?`<b class="ititle">${esc(g.titulo)}</b>${graficoT1(g)}<p class="note">Datos de práctica (ficticios).</p>`:""}
+    <p class="iq">${esc(q)}</p>
+    <div class="btnrow">${itimer.run?"":`<button class="btn ghost" id="iwtime" type="button">⏱ Empezar ${mins} minutos</button>`}<button class="btn ghost" id="iwfr" type="button">Frases útiles</button></div>
+    <div id="iwfrases" hidden><ul class="ifr">${FRASES["t"+task].map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ul></div>
+    <textarea id="iwtxt" class="iwtxt" placeholder="Escribe tu respuesta aquí (en inglés)" spellcheck="false" autocorrect="off" autocapitalize="sentences">${esc(txt)}</textarea>
+    <div class="dayhead"><span class="note"><b id="iwn" class="num">${n}</b> / ${min} palabras</span><span class="note">Se guarda solo en este dispositivo</span></div>
+    <div class="btnrow"><button class="btn" id="iwrev" type="button">Revisar mi texto</button><button class="btn ghost" id="iwai" type="button" ${iw.busy?"disabled":""}>${iw.busy?"Evaluando…":sampleFn?"Banda estimada con Claude":"Copiar para corregir con Claude"}</button></div>
+    ${iw.fb?`<ul class="icheck">${iw.fb.map(x=>`<li class="${x.ok?"ok":"no"}"><span>${x.ok?"✓":"!"}</span>${esc(x.m)}</li>`).join("")}</ul>
+      <p class="note">Esta revisión es automática: revisa forma (extensión, estructura, conectores). La gramática fina y la banda real te las da tu profesor o Claude.</p>
+      <div class="btnrow"><button class="btn" id="iwsave" type="button" ${canWrite?"":"disabled"}>Guardar en mi historial</button></div>`:""}
+    ${iw.ai?`<div class="fbi"><div class="dayhead"><b>Banda estimada por Claude</b><span class="big2 num">${fmtB(iw.ai.banda)}</span></div>
+      <ul class="icrit">${(iw.ai.criterios||[]).map(c=>`<li><span><b>${esc(c.c)}</b> ${esc(c.nota||"")}</span><b class="num">${fmtB(c.b)}</b></li>`).join("")}</ul>
+      ${(iw.ai.errores||[]).length?`<ul class="ierr">${iw.ai.errores.map((e,k)=>`<li><span style="color:var(--bad);text-decoration:line-through">${esc(e.dijiste)}</span> → <span style="color:var(--good);font-weight:600">${esc(e.correcto)}</span><span class="note">${esc(e.explicacion||"")}</span><button class="sbtn" data-iadderr="${k}" type="button">+ Errores</button></li>`).join("")}</ul>`:""}
+      ${iw.ai.mejorar?`<span><b>Para subir medio punto:</b> ${esc(iw.ai.mejorar)}</span>`:""}</div>`:""}
+    <details class="icrits"><summary>Qué mira el examinador (4 criterios, 25% cada uno)</summary><ul>
+      <li><b>${task===1?"Task Achievement":"Task Response"}:</b> ${task===1?"resumen general claro, datos clave, comparaciones correctas.":"responder todas las partes de la pregunta, postura clara, ideas desarrolladas con ejemplos."}</li>
+      <li><b>Coherence and Cohesion:</b> párrafos con una idea cada uno y conectores variados, sin abusar de ellos.</li>
+      <li><b>Lexical Resource:</b> vocabulario variado y preciso, sin repetir; algunas palabras académicas.</li>
+      <li><b>Grammatical Range and Accuracy:</b> mezcla de oraciones simples y complejas con pocos errores.</li></ul></details>
+    ${I.ens.length?`<h4 class="ih">Mi historial (${I.ens.length})</h4><ul class="ihist">${[...I.ens].sort((a,b)=>b.id<a.id?-1:1).map(e=>`<li><button class="ilink" data-iver="${esc(e.id)}" type="button">${esc(e.f)} · Task ${e.task} · ${e.n} palabras${e.b?" · banda "+fmtB(e.b):""}</button><button class="iconbtn" data-iedel="${esc(e.id)}" aria-label="Borrar ensayo">×</button></li>`).join("")}</ul>`:""}`;
+}
+function ieltsSpeaking(){
+  if(isp.p1==null) isp.p1=Math.floor(Math.random()*SPK1.length);
+  if(isp.p2==null) isp.p2=Math.floor(Math.random()*SPK2.length);
+  const p1=SPK1[isp.p1], c=SPK2[isp.p2];
+  return `<p class="note">El Speaking dura 11–14 minutos, cara a cara con un examinador. Responde en voz alta; si quieres revisar errores, grábate con la grabadora de abajo.</p>
+    <div class="ipart"><div class="dayhead"><span class="eyebrow">Part 1 · ${esc(p1[0])} (4–5 min)</span><button class="sbtn" id="isp1" type="button">Otro tema ›</button></div>
+      <ol class="iqs">${p1.slice(1).map(q=>`<li><span>${esc(q)}</span><button class="exsay" type="button" data-say="${esc(q)}" aria-label="Escuchar la pregunta">🔊</button></li>`).join("")}</ol>
+      <p class="note">Responde con 2 o 3 frases: tu respuesta + una razón o un ejemplo.</p></div>
+    <div class="ipart"><div class="dayhead"><span class="eyebrow">Part 2 · cue card (1 min para preparar, 2 para hablar)</span><button class="sbtn" id="isp2" type="button">Otra tarjeta ›</button></div>
+      <div class="icue"><b>${esc(c.t)}</b><span class="note">You should say:</span><ul>${c.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div class="btnrow">${itimer.run?"":`<button class="btn" id="ispgo" type="button">⏱ Preparar 1 min y hablar 2 min</button>`}<button class="btn ghost" id="isprec" type="button">🎙 Grabarme</button></div>
+      <p class="note">Al preparar, anota 4 o 5 palabras clave, no frases. Habla los 2 minutos completos aunque te repitas.</p></div>
+    <div class="ipart"><div class="dayhead"><span class="eyebrow">Part 3 · discusión (4–5 min)</span><button class="sbtn" id="isp3" type="button">${isp.show3?"Ocultar":"Ver preguntas"}</button></div>
+      ${isp.show3?`<ol class="iqs">${c.p3.map(q=>`<li><span>${esc(q)}</span><button class="exsay" type="button" data-say="${esc(q)}" aria-label="Escuchar la pregunta">🔊</button></li>`).join("")}</ol><p class="note">Respuestas más largas y abstractas: opinión, razón, ejemplo y una comparación (in the past / in the future).</p>`:""}</div>`;
+}
+function ieltsRL(){
+  const tl=BANDA_L.slice(0,8), tr=BANDA_R.slice(0,8);
+  return `<div class="igrid"><label class="field" for="iconvl">Aciertos Listening (de 40)<input type="number" id="iconvl" min="0" max="40" inputmode="numeric"></label><label class="field" for="iconvr">Aciertos Reading (de 40)<input type="number" id="iconvr" min="0" max="40" inputmode="numeric"></label></div>
+    <p class="note" id="iconvo">Escribe tus aciertos para ver la banda aproximada. Para 6.0 necesitas unos 23 de 40 en cada una; para 6.5, unos 26 (Listening) y 27 (Reading).</p>
+    <h4 class="ih">Listening (30 min, 4 partes)</h4><ul class="ifr">${RL_TIPS.l.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ul>
+    <h4 class="ih">Reading Academic (60 min, 3 textos)</h4><ul class="ifr">${RL_TIPS.r.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ul>
+    <h4 class="ih">Práctica oficial gratis</h4><div class="ilinks" style="--c:var(--accent);--c-soft:var(--accent-soft)">${RECURSOS_IELTS.map(r=>`<a class="rlink" href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])} ↗</a>`).join("")}</div>
+    <details class="icrits"><summary>Tabla de aciertos → banda (aprox.)</summary><div class="scroll"><table><thead><tr><th>Banda</th><th>Listening</th><th>Reading</th></tr></thead><tbody>${tl.map((x,i)=>`<tr><td class="num">${fmtB(x[1])}</td><td class="num">${x[0]}+</td><td class="num">${tr[i][0]}+</td></tr>`).join("")}</tbody></table></div></details>`;
+}
+function ieltsVocab(s,I){
+  const wk=Math.min(Math.max(iVocabW||iweek(s),1),AWL.length), list=AWL[wk-1];
+  const tot=AWL.flat().length, ok=Object.keys(I.awl).filter(k=>I.awl[k]).length, sab=list.filter((x,i)=>I.awl[wk+":"+i]).length;
+  return `<div class="dayhead"><span class="note">Lista ${wk} de ${AWL.length} · ${sab}/${list.length} · <b>${ok}/${tot}</b> en total</span>
+    <div class="arrows"><button class="iconbtn" id="iavp" aria-label="Lista anterior" ${wk===1?"disabled":""}>‹</button><button class="iconbtn" id="iavn" aria-label="Lista siguiente" ${wk===AWL.length?"disabled":""}>›</button></div></div>
+    <ul class="vlist">${list.map((x,i)=>{const on=!!I.awl[wk+":"+i];return `<li class="vitem${on?" known":""}">
+      <span><span class="w">${esc(x[0])}</span><br><span class="es">${esc(x[1])}</span></span>
+      <button class="know${on?" on":""}" data-awl="${wk}:${i}" type="button" ${canWrite?"":"disabled"}>${on?"La sé ✓":"La sé"}</button>
+      <span class="ex"><button class="exsay" type="button" data-say="${esc(x[2])}" aria-label="Escuchar el ejemplo">🔊</button> ${esc(x[2])}</span>
+      <span class="vpr"><button class="vbtn" type="button" data-say="${esc(x[0])}" data-rate=".85">🔊 Escuchar</button><button class="vbtn" type="button" data-say="${esc(x[0])}" data-rate=".55">🐢 Lento</button></span></li>`}).join("")}</ul>
+    <p class="note">Palabras académicas frecuentes en Reading y útiles en Writing. Intenta usar 2 de esta lista en tu próximo ensayo.</p>`;
+}
+let iVocabW=null;
+function bindIelts(el,s){
+  const sec=el.querySelector("#ielts"); if(!sec||!openI) return;
+  sec.querySelectorAll("[data-itab]").forEach(b=>b.onclick=()=>{itab=b.dataset.itab;try{localStorage.setItem(ITKEY,itab)}catch(e){}rerI()});
+  const st=sec.querySelector("#istop"); if(st) st.onclick=pararTimer;
+  sec.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>hablar(b.dataset.say,+(b.dataset.rate||.9)));
+  const I=ist();
+  if(itab==="meta"){
+    const fb=sec.querySelector("#ifecha"); if(fb) fb.onclick=()=>{state.perfil=Object.assign({},state.perfil,{fecha:IELTS_FECHA,examen:"IELTS Academic"});persist();renderAll();toast("Fecha del examen: 10 de abril de 2027")};
+    const pb=sec.querySelector("#iperfil"); if(pb) pb.onclick=()=>{if(!(state.perfil||{}).examen){state.perfil=Object.assign({},state.perfil,{examen:"IELTS Academic"});persist()}show("perfil")};
+    const mb=sec.querySelector("#imock"); if(mb) mb.onclick=()=>{mockForm=true;rerI()};
+    const mc=sec.querySelector("#imcancel"); if(mc) mc.onclick=()=>{mockForm=false;rerI()};
+    const conv=(id,tab,sel)=>{const i=sec.querySelector(id);if(i)i.oninput=()=>{const v=+i.value;if(i.value!==""&&v>=0&&v<=40){const b=banda(tab,v).toFixed(1),o=sec.querySelector(sel);if(o)o.value=b}}};
+    conv("#irawl",BANDA_L,"#iml");conv("#irawr",BANDA_R,"#imr");
+    const fm=sec.querySelector("#imockf"); if(fm) fm.onsubmit=e=>{e.preventDefault();const g=k=>{const v=sec.querySelector("#im"+k).value;return v===""?null:+v};
+      const m={id:nid(),f:sec.querySelector("#imf").value,l:g("l"),r:g("r"),w:g("w"),s:g("s")};
+      if([m.l,m.r,m.w,m.s].some(v=>v==null)){toast("Completa las 4 habilidades");return}
+      m.o=bandaGeneral(m.l,m.r,m.w,m.s);I.mocks.push(m);mockForm=false;persist();rerI();toast("Simulacro guardado: banda "+fmtB(m.o))};
+    sec.querySelectorAll("[data-idel]").forEach(b=>b.onclick=()=>{I.mocks=I.mocks.filter(m=>m.id!==b.dataset.idel);persist();rerI()});
+  }
+  if(itab==="w"){
+    sec.querySelectorAll("[data-itask]").forEach(b=>b.onclick=()=>{iw.task=+b.dataset.itask;iw.i=null;iw.fb=null;iw.ai=null;rerI()});
+    const nx=sec.querySelector("#iwnext"); if(nx) nx.onclick=()=>{const n=iw.task===1?T1.length:T2.length;iw.i=(iw.i+1)%n;guardarDraft({["i"+iw.task]:iw.i});iw.fb=null;iw.ai=null;rerI()};
+    const ta=sec.querySelector("#iwtxt"); if(ta) ta.oninput=()=>{guardarDraft({["t"+iw.task+":"+iw.i]:ta.value});const c=sec.querySelector("#iwn");if(c)c.textContent=palabras(ta.value)};
+    const fr=sec.querySelector("#iwfr"); if(fr) fr.onclick=()=>{const x=sec.querySelector("#iwfrases");x.hidden=!x.hidden};
+    const tm=sec.querySelector("#iwtime"); if(tm) tm.onclick=()=>iniciarTimer(iw.task===1?1200:2400,"Writing Task "+iw.task);
+    const q=()=>iw.task===1?T1[iw.i].q:T2[iw.i][0];
+    const rv=sec.querySelector("#iwrev"); if(rv) rv.onclick=()=>{const t=ta.value.trim();if(palabras(t)<20){toast("Escribe al menos unas líneas para revisar");return}iw.fb=revisarEnsayo(t,iw.task);rerI()};
+    const ai=sec.querySelector("#iwai"); if(ai) ai.onclick=async()=>{const t=ta.value.trim();if(palabras(t)<50){toast("Escribe tu respuesta primero (50+ palabras)");return}
+      const pr=promptEnsayo(t,iw.task,q());
+      if(!sampleFn){try{await navigator.clipboard.writeText(pr);toast("Copiado. Pégalo en un chat con Claude")}catch(e){ta.value=pr;ta.select();toast("Copia el texto del recuadro y pégalo en Claude")}return}
+      iw.busy=true;rerI();
+      try{iw.ai=await sampleFn.json(pr,{modelTier:"default"})}catch(e){toast(e&&e.code==="not_granted"?"Necesito tu permiso para usar Claude":"No se pudo evaluar ahora")}
+      iw.busy=false;rerI()};
+    const sv=sec.querySelector("#iwsave"); if(sv) sv.onclick=()=>{const t=ta.value.trim();
+      I.ens.push({id:nid(),f:key(today()),task:iw.task,q:q(),txt:t,n:palabras(t),b:iw.ai&&iw.ai.banda?+iw.ai.banda:null});
+      if(I.ens.length>30)I.ens.splice(0,I.ens.length-30);guardarDraft({["t"+iw.task+":"+iw.i]:""});iw.fb=null;iw.ai=null;persist();rerI();toast("Guardado en tu historial")};
+    sec.querySelectorAll("[data-iadderr]").forEach(x=>x.onclick=()=>{const e=iw.ai.errores[+x.dataset.iadderr];
+      const ex=state.errores.find(z=>z.mal.toLowerCase()===String(e.dijiste).toLowerCase());
+      if(ex){ex.n=(ex.n||1)+1;ex.ok=false;ex.u=new Date().toISOString()}else state.errores.push({id:nid(),mal:String(e.dijiste),bien:String(e.correcto),cat:CATS.includes(e.tipo)?e.tipo:"Otro",n:1,f:key(today()),ok:false,u:new Date().toISOString()});
+      persist();x.disabled=true;x.textContent="Agregado";toast("Agregado a tus errores")});
+    sec.querySelectorAll("[data-iver]").forEach(b=>b.onclick=()=>{iw.ver=b.dataset.iver;rerI()});
+    const bk=sec.querySelector("#iwback"); if(bk) bk.onclick=()=>{iw.ver=null;rerI()};
+    sec.querySelectorAll("[data-iedel]").forEach(b=>b.onclick=()=>{I.ens=I.ens.filter(e=>e.id!==b.dataset.iedel);persist();rerI()});
+  }
+  if(itab==="s"){
+    const a=sec.querySelector("#isp1"); if(a) a.onclick=()=>{isp.p1=(isp.p1+1)%SPK1.length;rerI()};
+    const b=sec.querySelector("#isp2"); if(b) b.onclick=()=>{isp.p2=(isp.p2+1)%SPK2.length;isp.show3=false;rerI()};
+    const c=sec.querySelector("#isp3"); if(c) c.onclick=()=>{isp.show3=!isp.show3;rerI()};
+    const g=sec.querySelector("#ispgo"); if(g) g.onclick=()=>iniciarTimer(60,"Prepara tus ideas","prep",()=>{toast("¡Ahora habla 2 minutos!");iniciarTimer(120,"Habla sobre la tarjeta","talk",()=>{toast("¡Tiempo! Buen trabajo.");rerI()})});
+    const r=sec.querySelector("#isprec"); if(r) r.onclick=()=>{recTema=SPK2[isp.p2].t;setOpen("r",true);renderHoy();const n=document.getElementById("grab");if(n)n.scrollIntoView({behavior:"smooth",block:"start"})};
+  }
+  if(itab==="rl"){
+    const o=sec.querySelector("#iconvo"), L=sec.querySelector("#iconvl"), R=sec.querySelector("#iconvr");
+    const up=()=>{const p=[];if(L.value!=="")p.push("Listening: banda "+banda(BANDA_L,+L.value).toFixed(1));if(R.value!=="")p.push("Reading: banda "+banda(BANDA_R,+R.value).toFixed(1));if(p.length)o.textContent=p.join(" · ")+" (aprox.)"};
+    L.oninput=up;R.oninput=up;
+  }
+  if(itab==="v"){
+    const p=sec.querySelector("#iavp"),n=sec.querySelector("#iavn"),wk=Math.min(Math.max(iVocabW||iweek(s),1),AWL.length);
+    if(p)p.onclick=()=>{iVocabW=wk-1;rerI()}; if(n)n.onclick=()=>{iVocabW=wk+1;rerI()};
+    sec.querySelectorAll("[data-awl]").forEach(b=>b.onclick=()=>{const k=b.dataset.awl;if(I.awl[k])delete I.awl[k];else I.awl[k]=true;persist();rerI()});
+  }
+}
+let recTema=null;
+
+function unirIelts(a,b){a=a||{};b=b||{};const u=(x,y)=>{const m=new Map();[...(x||[]),...(y||[])].forEach(e=>e&&e.id&&m.set(e.id,e));return [...m.values()]};return {mocks:u(a.mocks,b.mocks),ens:u(a.ens,b.ens),awl:Object.assign({},a.awl,b.awl)}}
 function renderHoy(){
   const el=document.getElementById("v-hoy");
   const d=addDays(START_D,viewIdx), k=key(d), s=Math.floor(viewIdx/7)+1, wd=viewIdx%7, w=SEMANAS[s-1];
@@ -1027,7 +1512,7 @@ function renderHoy(){
     ${streakCard()}
     <section class="card dayc">
       <div class="dayhead dayband">
-        <div><span class="eyebrow">${viewIdx===realIdx?"Hoy":"Semana "+s}</span><h2>${DIAS[wd]} ${fecha(d)}</h2></div>
+        <div><span class="eyebrow">${viewIdx===realIdx?"Hoy":semCorta(s)}</span><h2>${DIAS[wd]} ${fecha(d)}</h2></div>
         <div class="arrows">
           <button class="iconbtn" id="prev" aria-label="Día anterior" ${viewIdx===0?"disabled":""}>‹</button>
           ${viewIdx!==clampIdx(realIdx)?'<button class="iconbtn txt" id="hoyb">Hoy</button>':""}
@@ -1051,12 +1536,13 @@ function renderHoy(){
         </button>${taskLinks(t,s)}</li>`}).join("")}</ul>
       <p class="note">En días pesados, haz al menos Anki y 10 minutos de listening: así no rompes la racha.</p>
     </section>
+    ${ieltsCard(s)}
     ${estrCard(s)}
     ${practicaCard(s)}
     ${recCard(s)}
     ${pronCard(s)}
     ${vocabCard(s)}</div>`;
-  bindQuiz(el,s);bindEstr(el,s);bindVocab(el,s);bindRec(el,s);bindPron(el,s);
+  bindIelts(el,s);bindQuiz(el,s);bindEstr(el,s);bindVocab(el,s);bindRec(el,s);bindPron(el,s);
   el.querySelectorAll("[data-fold]").forEach(b=>b.onclick=()=>{const k=b.dataset.fold;setOpen(k,!isOpen(k));
     const sec=b.closest("section"), top=sec.getBoundingClientRect().top;renderHoy();
     const n=document.getElementById(FOLDID[k]);if(n){const d=n.getBoundingClientRect().top-top;if(d)window.scrollBy(0,d)}});
@@ -1078,7 +1564,7 @@ function renderHoy(){
 
 function hitoItem(h){const on=!!state.hitos[h.id];return `<li><button type="button" class="task${on?" done":""}" data-h="${h.id}" role="checkbox" aria-checked="${on}" ${canWrite?"":"disabled"} style="--c:var(--good);--c-soft:var(--good-soft)">
   <span class="box">${check}</span>
-  <span><span class="t">${esc(h.t)}</span><span class="dd">Semana ${h.s} · ${fecha(addDays(START_D,(h.s-1)*7))}</span></span><span></span></button></li>`}
+  <span><span class="t">${esc(h.t)}</span><span class="dd">${semCorta(h.s)} · ${fecha(addDays(START_D,(h.s-1)*7))}</span></span><span></span></button></li>`}
 function bindHitos(el){el.querySelectorAll("button[data-h]").forEach(cb=>cb.onclick=()=>{
   const h=cb.dataset.h; if(state.hitos[h]) delete state.hitos[h]; else {state.hitos[h]=true;toast("Hito cumplido")}
   persist(); renderAll()})}
@@ -1089,7 +1575,7 @@ function renderSemana(){
   const hs=HITOS.filter(h=>h.s===s);
   el.innerHTML=`<div class="wrap" style="gap:14px"><section class="card">
     <div class="dayhead">
-      <div><span class="eyebrow">Fase ${f.n} · ${esc(f.nombre)}</span><h2>Semana ${s}</h2><span class="note">${fecha(addDays(START_D,base))} – ${fecha(addDays(START_D,base+6))}</span></div>
+      <div><span class="eyebrow">Fase ${f.n} · ${esc(f.nombre)}</span><h2>${semLarga(s)}</h2><span class="note">${fecha(addDays(START_D,base))} – ${fecha(addDays(START_D,base+6))}</span></div>
       <div class="arrows">
         <button class="iconbtn" id="wprev" aria-label="Semana anterior" ${s===1?"disabled":""}>‹</button>
         <button class="iconbtn" id="wnext" aria-label="Semana siguiente" ${s===TOTAL_WEEKS?"disabled":""}>›</button>
@@ -1105,7 +1591,7 @@ function renderSemana(){
     </div>
   </section>
   <section class="card"><h3>Tarea principal de cada día</h3>
-    <div class="rows">${[0,1,2,3,4,5,6].map(i=>{const p=PRINCIPAL[f.n][i];return `<div class="rowi${base+i===realIdx?" cur":""}"><span>${DIAS[i]}</span><span>${esc(p[0])}</span><span class="num muted">${p[2]} min</span></div>`}).join("")}</div>
+    <div class="rows">${[0,1,2,3,4,5,6].map(i=>{const p=(f.n>=2?PRINCIPAL_IELTS:PRINCIPAL)[f.n][i];return `<div class="rowi${base+i===realIdx?" cur":""}"><span>${DIAS[i]}</span><span>${esc(p[0])}</span><span class="num muted">${p[2]} min</span></div>`}).join("")}</div>
   </section>
   ${hs.length?`<section class="card"><h3>Hitos de esta semana</h3><ul class="tasks">${hs.map(hitoItem).join("")}</ul></section>`:""}
   <p class="note" style="text-align:center">Toca un día para abrirlo.</p></div>`;
@@ -1144,7 +1630,7 @@ function renderAvance(){
   </section>
   <section class="card"><h3>Por fase</h3>
     ${FASES.map(f=>{let d=0,tt=0;for(let i=(f.desde-1)*7;i<f.hasta*7;i++){const p=prog(i);d+=p.done;tt+=p.total}
-      return `<div class="phase" style="--pc:${["var(--accent)","var(--c-gram)","var(--c-speak)"][f.n-1]}"><div class="row"><b>Fase ${f.n}: ${esc(f.nombre)}</b><span class="muted num">${Math.round(d/tt*100)}%</span></div><div class="bar"><span style="width:${d/tt*100}%"></span></div><span class="note">Semanas ${f.desde}–${f.hasta}. ${esc(f.meta)}</span></div>`}).join("")}
+      return `<div class="phase" style="--pc:${["var(--muted)","var(--accent)","var(--c-gram)","var(--c-speak)","var(--good)"][f.n-1]}"><div class="row"><b>Fase ${f.n}: ${esc(f.nombre)}</b><span class="muted num">${Math.round(d/tt*100)}%</span></div><div class="bar"><span style="width:${d/tt*100}%"></span></div><span class="note">${rangoF(f)}. ${esc(f.meta)}</span></div>`}).join("")}
     <div class="phase"><div class="row"><b>Plan completo</b><span class="muted num">${pPlan}% · ${hechas}/${total}</span></div><div class="bar"><span style="width:${pPlan}%"></span></div></div>
   </section>
   <section class="card"><h3>Puntajes EF SET</h3>
@@ -1156,7 +1642,7 @@ function renderAvance(){
       <label for="sp">Puntaje<input type="number" id="sp" min="0" max="100" required style="width:96px"></label>
       <button class="btn" type="submit" ${canWrite?"":"disabled"}>Agregar</button>
     </form>
-    <p class="note">41–50 es B1 (apunta a B2 First). 51–60 es B2 (apunta a C1 Advanced).</p>
+    <p class="note">41–50 es B1 y 51–60 es B2. Tus simulacros IELTS se anotan en la tarjeta IELTS de Hoy.</p>
   </section>
   <section class="card"><h3>Apariencia</h3>
     <div class="themeopts">${TEMAS.map(t=>`<button type="button" class="themeopt" data-tema="${t[0]}" aria-pressed="${tema===t[0]}"><svg><use href="#${t[2]}"/></svg>${t[1]}</button>`).join("")}</div>
@@ -1189,7 +1675,7 @@ function renderAvance(){
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([json()],{type:"application/json"}));
     a.download="ruta-ingles-respaldo-"+key(today())+".json";document.body.appendChild(a);a.click();a.remove()};
   const importar=txt=>{try{const d=JSON.parse(txt);if(!d||typeof d!=="object"||!d.checks) throw 0;
-      state={checks:Object.assign({},state.checks,d.checks),hitos:Object.assign({},state.hitos,d.hitos||{}),scores:[...state.scores],errores:mergeErr(state.errores,d.errores||[]),vocab:Object.assign({},state.vocab,d.vocab||{}),pron:Object.assign({},state.pron,d.pron||{}),gram:Object.assign({},state.gram,d.gram||{}),vq:Object.assign({},state.vq,d.vq||{}),perfil:Object.assign({},state.perfil,d.perfil||{}),dicc:unirDicc(state.dicc,d.dicc)};
+      state={checks:Object.assign({},state.checks,d.checks),hitos:Object.assign({},state.hitos,d.hitos||{}),scores:[...state.scores],errores:mergeErr(state.errores,d.errores||[]),vocab:Object.assign({},state.vocab,d.vocab||{}),pron:Object.assign({},state.pron,d.pron||{}),gram:Object.assign({},state.gram,d.gram||{}),vq:Object.assign({},state.vq,d.vq||{}),perfil:Object.assign({},state.perfil,d.perfil||{}),dicc:unirDicc(state.dicc,d.dicc),ielts:unirIelts(state.ielts,d.ielts)};
       (d.scores||[]).forEach(s=>{if(!state.scores.some(x=>x.f===s.f&&x.p===s.p))state.scores.push(s)});
       persist();renderAll();toast("Respaldo importado")}catch(e){toast("Ese texto no es un respaldo válido de esta app")}};
   el.querySelector("#impb").onclick=()=>{const v=el.querySelector("#impt").value.trim();if(v) importar(v)};
@@ -1281,15 +1767,16 @@ function renderPlan(){
   const cur=Math.floor(clampIdx(dayIndex(today()))/7)+1;
   el.innerHTML=`<div class="wrap" style="gap:14px">
   <section class="card"><h2>Plan completo</h2>
+    <p class="note">Meta: IELTS Academic 6.5 (6.0 en cada habilidad) en abril de 2027, para la maestría en Australia.</p>
     <p class="note">Lunes a viernes: ${DIARIAS.map(d=>d[1]+" "+d[3]+" min").join(", ")}, más la tarea principal. Fin de semana: Anki y una tarea más ligera.</p></section>
-  ${FASES.map(f=>`<section class="card"><div><span class="eyebrow">Fase ${f.n} · semanas ${f.desde}–${f.hasta}</span><h3>${esc(f.nombre)}</h3></div>
+  ${FASES.map(f=>`<section class="card"><div><span class="eyebrow">Fase ${f.n} · ${rangoF(f)}</span><h3>${esc(f.nombre)}</h3></div>
     <div class="scroll"><table><thead><tr><th>Sem</th><th>Gramática</th><th>Tema para hablar</th></tr></thead><tbody>
-    ${SEMANAS.slice(f.desde-1,f.hasta).map((w,j)=>{const s=f.desde+j;return `<tr class="${s===cur?"cur":""}"><td class="num">${s}<br><span class="note">${fecha(addDays(START_D,(s-1)*7))}</span></td><td>${esc(w[0])}</td><td>${esc(w[1])}</td></tr>`}).join("")}
+    ${SEMANAS.slice(f.desde-1,f.hasta).map((w,j)=>{const s=f.desde+j;return `<tr class="${s===cur?"cur":""}"><td class="num">${s<IW0?s:s<=23?s-IW0+1:"P"+(s-23)}<br><span class="note">${fecha(addDays(START_D,(s-1)*7))}</span></td><td>${esc(w[0])}</td><td>${esc(w[1])}</td></tr>`}).join("")}
     </tbody></table></div></section>`).join("")}
   <section class="card"><h3>Hitos</h3><ul class="tasks">${HITOS.map(hitoItem).join("")}</ul></section>
   <section class="card"><h3>Recursos</h3><ul style="margin:0;padding-left:18px">
-    <li>EF SET (efset.org): test de nivel gratis.</li><li>Write & Improve de Cambridge: corrección de writing gratis.</li>
-    <li>Libro oficial de práctica del examen que elijas.</li><li>Anki para vocabulario; 6 Minute English de la BBC para listening.</li></ul></section></div>`;
+    ${RECURSOS_IELTS.map(r=>`<li><a class="link" href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a></li>`).join("")}
+    <li>Libro oficial: Cambridge IELTS Academic (tests reales de práctica).</li><li>Anki para vocabulario; 6 Minute English de la BBC para listening.</li></ul></section></div>`;
   bindHitos(el);
 }
 
@@ -1377,7 +1864,7 @@ function renderDic(){
     ${r.base?`<p class="note">Forma de «${esc(r.base)}»</p>`:""}
     <div class="btnrow"><button class="btn ghost" id="dsay" type="button">🔊 Escuchar${r.dir==="es"?" en inglés":""}</button><button class="btn ghost" id="dslow" type="button">🐢 Lento</button><button class="btn${guardada?" ghost":""}" id="dsave" type="button" ${guardada||!canWrite?"disabled":""}>${guardada?"Guardada ✓":"Guardar en mis palabras"}</button></div>
     ${r.senses.length?`<ol class="defs">${r.senses.slice(0,8).map(x=>`<li>${x.pos?`<span class="pos">${esc(x.pos)}</span> `:""}<b class="tr" style="font-size:16px">${esc(x.tr)}</b>${x.gl?`<span class="eg">${esc(x.gl)}</span>`:""}</li>`).join("")}</ol>`:""}
-    ${r.vocab&&r.vocab.length?`<div class="fbi" style="background:var(--c-vocab-soft)"><span class="pos">En tus listas${r.vocab[0].sem?" · semana "+r.vocab[0].sem:""}</span><b>${esc(r.vocab[0].w)} = ${esc(r.vocab[0].es)}</b>${r.vocab[0].ej?`<span class="eg" style="font-style:italic;color:var(--muted)">${esc(r.vocab[0].ej)} <button class="exsay" type="button" data-say="${esc(r.vocab[0].ej)}" aria-label="Escuchar ejemplo">🔊</button></span>`:""}</div>`:""}
+    ${r.vocab&&r.vocab.length?`<div class="fbi" style="background:var(--c-vocab-soft)"><span class="pos">En tus listas${r.vocab[0].sem?" · "+semCorta(r.vocab[0].sem):""}</span><b>${esc(r.vocab[0].w)} = ${esc(r.vocab[0].es)}</b>${r.vocab[0].ej?`<span class="eg" style="font-style:italic;color:var(--muted)">${esc(r.vocab[0].ej)} <button class="exsay" type="button" data-say="${esc(r.vocab[0].ej)}" aria-label="Escuchar ejemplo">🔊</button></span>`:""}</div>`:""}
     ${r.online&&r.online.means.length?`<details><summary>Definiciones en inglés</summary>${r.online.means.map(m=>`<div style="margin-top:8px"><span class="pos">${esc(m.pos)}</span><ol class="defs">${m.defs.map(x=>`<li>${esc(x.d)}${x.e?`<span class="eg">${esc(x.e)} <button class="exsay" type="button" data-say="${esc(x.e)}" aria-label="Escuchar ejemplo">🔊</button></span>`:""}</li>`).join("")}</ol>${m.syn&&m.syn.length?`<div class="chips2" style="margin-top:6px">${m.syn.map(y=>`<button class="chip2" type="button" data-buscar="${esc(y)}">${esc(y)}</button>`).join("")}</div>`:""}</div>`).join("")}</details>`:""}
     ${r.claude?`<div class="fbi"><span class="pos">Explicación de Claude</span>${r.claude.traduccion?`<b>${esc(r.claude.traduccion)}</b>`:""}${(r.claude.significados||[]).map(m=>`<span>${m.tipo?`<span class="pos">${esc(m.tipo)}</span> `:""}${esc(m.def||"")}${m.ejemplo?`<span class="eg" style="display:block;font-style:italic;color:var(--muted)">${esc(m.ejemplo)}</span>`:""}</span>`).join("")}${r.claude.nota?`<span class="note">${esc(r.claude.nota)}</span>`:""}</div>`:""}
     ${sampleFn&&!r.claude?`<button class="btn ghost" id="dclaude" type="button" ${dicBusy?"disabled":""}>Explicación con ejemplos de Claude</button>`:""}
@@ -1420,7 +1907,7 @@ function renderPerfil(){
     <div><span class="note">Color de fondo</span><div class="colors" style="margin-top:6px">${AVCOL.map(c=>`<button class="col" type="button" data-col="${c}" style="background:${c}" aria-label="Color ${c}" aria-pressed="${(pf.color||AVCOL[0])===c}"></button>`).join("")}</div></div>
   </section>
   <section class="card"><h3>Mi meta</h3>
-    <label class="field" for="pfexam">Examen<select id="pfexam">${["","Cambridge B2 First","Cambridge C1 Advanced","IELTS","TOEFL iBT","Otro"].map(o=>`<option value="${o}" ${(pf.examen||"")===o?"selected":""}>${o||"Aún no decido"}</option>`).join("")}</select></label>
+    <label class="field" for="pfexam">Examen<select id="pfexam">${["","IELTS Academic","Cambridge B2 First","Cambridge C1 Advanced","IELTS","TOEFL iBT","Otro"].map(o=>`<option value="${o}" ${(pf.examen||"")===o?"selected":""}>${o||"Aún no decido"}</option>`).join("")}</select></label>
     <label class="field" for="pffecha">Fecha del examen<input type="date" id="pffecha" value="${esc(pf.fecha||"")}"></label>
     ${dx!=null?`<div class="fbi" style="align-items:center;text-align:center"><span class="count num">${dx<0?"✓":dx}</span><span class="note">${dx<0?"La fecha ya pasó":dx===0?"¡Tu examen es hoy!":"días para tu "+esc(pf.examen||"examen")}</span></div>`:'<p class="note">Pon la fecha y verás la cuenta regresiva arriba, junto a la semana.</p>'}
   </section>
@@ -1464,7 +1951,7 @@ if(IN_VIEWER)(async()=>{
   ref.onSnapshot(snap=>{
     if(!snap.metadata.fromCache) clearTimeout(timer);
     mode="db";
-    if(snap.exists){const d=snap.data(), remote={checks:d.checks||{},hitos:d.hitos||{},scores:d.scores||[],errores:d.errores||[],vocab:d.vocab||{},pron:d.pron||{},gram:d.gram||{},vq:d.vq||{},perfil:d.perfil||{},dicc:d.dicc||[]};
+    if(snap.exists){const d=snap.data(), remote={checks:d.checks||{},hitos:d.hitos||{},scores:d.scores||[],errores:d.errores||[],vocab:d.vocab||{},pron:d.pron||{},gram:d.gram||{},vq:d.vq||{},perfil:d.perfil||{},dicc:d.dicc||[],ielts:d.ielts||{mocks:[],ens:[],awl:{}}};
       // la copia en la nube manda; se ignoran copias viejas y lo que llega justo después de tocar algo
       if(snap.metadata.fromCache||snap.metadata.hasPendingWrites) return;
       if(pending>0||Date.now()-lastEdit<2500){if(primera){primera=false;if(pending===0)persist()}return;}
